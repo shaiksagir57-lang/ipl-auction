@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-(@!az^vqx2np(a&3+hj=i-l_jw2v#7tk0k0v3#ebnc#_w_gvix
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['sagir.pythonanywhere.com', 'www.sagir.pythonanywhere.com','127.0.0.1','127.0.0.1']
+ALLOWED_HOSTS = ['sagir.pythonanywhere.com','http://13.126.200.199/', 'www.sagir.pythonanywhere.com','127.0.0.1','127.0.0.1']
 
 
 

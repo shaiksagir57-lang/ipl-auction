@@ -1,0 +1,49 @@
+
+{% block content %}
+
+<h2>Enter Player Finishes — {{ tournament.title }} ({{ tournament.year }})</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Semis Finishes</th>
+                <th>Finals Finishes</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in stats_list %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.player.name }}</td>
+
+                    <td>
+                        <input type="number"
+                               name="semis_{{ item.player.id }}"
+                               value="{{ item.semis }}"
+                               min="0"
+                               class="form-control">
+                    </td>
+
+                    <td>
+                        <input type="number"
+                               name="finals_{{ item.player.id }}"
+                               value="{{ item.finals }}"
+                               min="0"
+                               class="form-control">
+                    </td>
+
+                    <td>{{ item.total }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Save Finishes</button>
+</form>
+
+{% endblock %}

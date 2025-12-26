@@ -1,0 +1,18 @@
+
+{% block content %}
+
+<h2>All Tournaments</h2>
+
+<div class="tournament-buttons" style="display:flex; flex-wrap:wrap; gap:10px;">
+    {% for tournament in tournaments %}
+        <a href="{% url 'tournament_player_finishes' tournament.id %}" 
+           class="btn btn-primary" 
+           style="padding:10px 20px; font-weight:bold;">
+            {{ tournament.title }} ({{ tournament.year }})
+        </a>
+    {% empty %}
+        <p>No tournaments found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

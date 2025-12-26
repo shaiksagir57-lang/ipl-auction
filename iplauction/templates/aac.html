@@ -1,16 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selected Players</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two-Part Color Layout</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
+<style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: #1e1f20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.main-container {
+  display: flex;
+  width: 90vw;
+  height: 90vh;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Left Section (A) */
+.section-a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 5px;
+}
+
+.section-a .box {
+  flex: 1;
+}
+
+/* Right Section (B) */
+.section-b {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 5px;
+}
+
+.section-b .box {
+  flex: 1;
+}
+
+/* Common Box Styling */
+.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 5px;
+}
+
+/* Colors like your image */
+.box1 { background-color: #23AE6E; } /* green */
+.box2 { background-color: #0047A0; } /* blue */
+.box3 { background-color: #F86B61; } /* coral */
+.box4 { background-color: #2E8BBC; } /* teal blue */
+.box5 { background-color: #F4B000; } /* yellow */
+
+p{
+  font-size: 10px;
+}
+</style>
 <body>
-    <h1>Selected Players</h1>
-    <h2>Openers:</h2>
-    <p>Strike Batsman: {{ opening_batsmen.0 }}</p>
-    <p>Non-Strike Batsman: {{ opening_batsmen.1 }}</p>
-    <h2>Opening Bowler:</h2>
-    <p>{{ opening_bowler }}</p>
+  <div class="main-container">
+    <div class="section section-a">
+      <div class="box box1">
+        <div>
+          {% if player.picture %}
+        <img src="{{ player.picture.url }}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;border:2px solid #00F0FF;">
+        {% endif %}
+
+        {% for team in teams %}
+            {% if player.bgmi_team_name|lower == team.name|lower %}
+                <img src="{{ team.picture.url }}" style="width:120px;height:120px;border-radius:12px;object-fit:cover;border:2px solid #FFC747;">
+            {% endif %}
+        {% endfor %}
+        </div>
+        <div>
+            <h1 class="moving-texta">{{ player.name }} 
+                <span style="font-size: 16px;color: white;text-align: right;margin-left: 25px;">
+                    ID : <span>{{ player.id }}</span>
+                </span>
+            </h1>
+
+            <p>Date of Birth:<span>{{ player.dob }}</span></p>
+            <p>Age:<span>{{ player.calculate_age }}</span></p>
+            <p>Role:<span>{{ player.playertype }}</span></p>
+            <p>Official finishes:<span>{{ player.finishes }}</span></p>
+            <p>International finishes:<span>{{ player.international_finishes }}</span></p>
+            <p>Total finishes:<span>{{ player.official_finishes }}</span></p>
+            <p>International Matches:<span>{{ player.international_matches }}</span></p>
+            <p>Base Price:<span>{{ player.base_price }}</span></p>
+            <p>Team:<span>{{ player.bgmi_team_name }}</span></p>
+          <p>Total Tournament Finishes: {{ player.total_tournament_finishes }}</p>
+            <p>Total Finishes (incl. international): {{ player.total_finishes }}</p>
+        </div>
+        
+      </div>
+      <div class="box box2">
+
+              {% for pt in tournaments %}
+              <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>T : {{ pt.tournament.title }} ({{ pt.tournament.year }})</td>
+                  <td>Total finishes : {{ pt.semis_finishes }}</td>
+                  <td>{{ pt.finals_finishes }}</td>
+                  <td>{{ pt.total_finishes }}</td>
+              </tr>
+              {% empty %}
+              <tr>
+                  <td colspan="5">No tournaments played yet.</td>
+              </tr>
+              {% endfor %}
+      </div>
+    </div>
+    <div class="section section-b">
+      <div class="box box3">
+              <h4 style="margin-top:15px;color:#FFC747;font-weight:600">Trophies</h4>
+              {% if player.trophies.all %}
+              <ul>
+                  {% for t in player.trophies.all %}
+                  <li>{{ t.title }} ({{ t.year }})</li>
+                  {% endfor %}
+              </ul>
+              {% else %}
+                  <p>No trophies yet</p>
+              {% endif %}
+      </div>
+      <div class="box box4">B2</div>
+      <div class="box box5">B3</div>
+    </div>
+  </div>
 </body>
 </html>
+

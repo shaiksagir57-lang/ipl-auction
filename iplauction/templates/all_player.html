@@ -12,6 +12,7 @@ table {
   border-collapse: collapse;
   width: 100%;
   background-color: green;
+  
 }
 
 /* Table header */
@@ -20,9 +21,12 @@ th {
   padding: 2px;
   
   border: 5px solid transparent;
-  background-color: lightblue;
-  color: black;
+  background-color: #1a1c23;
+  background-color: #0d0d0d;
+  color: rgb(53, 53, 53);
   text-align: center;
+ 
+  
 }
 
 
@@ -37,32 +41,33 @@ td {
   height: 15px;
   text-align: center;
   border-radius: 5px;
-  box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
+ /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/
+        
 }
-td:hover{
- /* background-color: black; */
-  
-  box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-}
+
 tr{
             height: 10px !important;
             transition: transform 0.3s ease;
-            box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
-        inset -10px -10px 10px -1px ;/* Define the height of the space */
-        box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
+           /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+            inset -10px -10px 10px -1px ;/* Define the height of the space */
+           /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+            inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/ 
+            box-shadow: inset 10px 10px 10px -1px #0d0d0d,
+            inset -10px -10px 10px -1px #0d0d0d;
+            
+           
         cursor: pointer;
         margin-left: 10px !important;
 
         }
 tr:hover{
-  box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
-        inset  10px 10px 10px -1px rgba(10, 99, 169, 0.16);
+ /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+        inset  10px 10px 10px -1px rgba(10, 99, 169, 0.16); */
         transform: scale(1.1);
-        background-color: blue !important;
+        background-color: black !important;
         cursor: pointer;
+        
 }
 /* Special formatting for the first column */
 td:first-child {
@@ -87,7 +92,7 @@ h1 {
 .allteams {
     align-items: center;
     text-align: center;
-    background-color: blue;
+    background-color: #0d0d0d;
     margin-bottom: 0; /* Add this line to remove margin from the bottom */
 }
 
@@ -104,12 +109,17 @@ table {
   justify-content: center;
 }
 body{
-/*  background-image: url('https://t3.ftcdn.net/jpg/01/97/33/46/360_F_197334647_aClfAIrrc0RPrsC8V52RN4MkzNmQCysc.jpg'); */
-background-color: #101820;
+  /*background-image: url('https://t4.ftcdn.net/jpg/02/07/15/43/360_F_207154341_oGjfqwyT7r1Er73QSQQGvuYiDZdHtmCX.jpg');
+    background-attachment: fixed; */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
   height: 100vh;
   width: 100%;
+  background-color: black;
+  font-family: Courier;
+  
  
-  background-size: cover;
 }
 button{
   background-color: transparent;
@@ -159,14 +169,15 @@ button a{
                 <th>PLAYER NAME</th>
                 <th>ID</th>
                 <th>TYPE</th>
-                <th>BASE PRICE</th>
-                <th>runs</th>
+                <th>TEAM</th>
+                <th>INTL Finishes</th>
                 <th>Delete</th>
                 <th>Detail</th>
             </tr>
         </thead>
         <tbody>
-            
+          {% load static %}
+
             {% for player in players %}
                 <tr>
 					<td>{{ forloop.counter }}</td>
@@ -175,14 +186,16 @@ button a{
                         <img src="{{ player.picture.url }}" alt="{{ player.name }} Logo" style="max-width: 70px; max-height: 70px;">
                             
                         {% else %}
-                            No Logo
+                        <img src="{% static 'images/player.png' %}" alt="default-logo" style="max-width: 70px; max-height: 70px;">
+                           
                         {% endif %}
 					</td>
                     <td style="font-weight: bold;">{{ player.name }}</td>
                     <td>{{player.id}}</td>
                     <td>{{ player.playertype }}</td>
-                    <td>{{ player.base_price }}</td>
-                    <td>{{ player.runs_scored }}</td>
+                    <td>{{ player.bgmi_team_name }}</td>
+                    <td>{{ player.international_finishes }}</td>
+                    <td>{{player.trophies.all.count}}</td>
                     <td><button><a href="{% url 'delete_player' player.id %}" onclick="return confirm('Are you sure you want to delete {{ player.name }}?')">Delete</a></button></td> 
                     <!-- Add delete functionality as needed -->
                     <td><button><a href="{% url 'player_detail' player.id %}" >Detail</a></button></td>

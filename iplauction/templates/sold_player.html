@@ -3,7 +3,7 @@
 <html>
 <head>
     <title>Sold Players Page</title>
-    <style>
+  <!-- <style>
         @charset "UTF-8";
     @import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,700);
     table {
@@ -142,7 +142,156 @@
       text-decoration: none;
       color: #f1f1f1;
     }
-    </style>
+    </style> -->
+    <style>
+      @charset "UTF-8";
+  @import url(https://fonts.googleapis.com/css?family=Open+Sans:300,400,700);
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: green;
+    
+  }
+  
+  /* Table header */
+  th {
+    text-align: left;
+    padding: 2px;
+    color: white;
+    border: 5px solid transparent;
+    background-color: #1a1c23;
+    background-color: #0d0d0d;
+    color: rgb(53, 53, 53);
+    text-align: center;
+   
+    
+  }
+  
+  
+  td {
+    text-align: left;
+    padding: 5px;
+    color: white;
+    font-weight: bold;
+    margin-left: 10px !important;
+    border: 10px solid transparent;
+    background-color: transparent;
+    height: 15px;
+    text-align: center;
+    border-radius: 5px;
+   /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+          inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/
+          
+  }
+  
+  tr{
+              height: 10px !important;
+              transition: transform 0.3s ease;
+             /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+              inset -10px -10px 10px -1px ;/* Define the height of the space */
+             /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+              inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/ 
+              box-shadow: inset 10px 10px 10px -1px #0d0d0d,
+              inset -10px -10px 10px -1px #0d0d0d;
+              
+             
+          cursor: pointer;
+          margin-left: 10px !important;
+  
+          }
+  tr:hover{
+   /* box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16),
+          inset  10px 10px 10px -1px rgba(10, 99, 169, 0.16); */
+          transform: scale(1.1);
+          background-color: black !important;
+          cursor: pointer;
+          
+  }
+  /* Special formatting for the first column */
+  td:first-child {
+    font-weight: bold;
+  }
+  
+  /* Special formatting for the last column */
+  td:last-child {
+    text-align: right;
+  }
+  
+  .pct {
+    text-align:center;
+  }
+
+  td a{
+    text-decoration: none;
+    color: #f1f1f1;
+  }
+  
+  h1 {
+      font-size: 50px;
+      margin: 0;
+      border-radius: 10px;/* Add this line to remove the default margin */
+  }
+  
+  .allteams {
+      align-items: center;
+      text-align: center;
+      background-color: #0d0d0d;
+      margin-bottom: 0; /* Add this line to remove margin from the bottom */
+  }
+  
+  table {
+      margin-top: 0; 
+      height: 100px ;
+      background-color: transparent;
+  }
+  
+  .cont_body{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+  body{
+    /*background-image: url('https://t4.ftcdn.net/jpg/02/07/15/43/360_F_207154341_oGjfqwyT7r1Er73QSQQGvuYiDZdHtmCX.jpg');
+      background-attachment: fixed; */
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    height: 100vh;
+    width: 100%;
+    background-color: black;
+    font-family: Courier;
+    
+   
+  }
+  button{
+    background-color: transparent;
+    text-decoration: none;
+    border: none;
+  }
+  
+  button a{
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+  }
+  .botm_line {
+    text-align: center;
+    align-items: center;
+    background-color: transparent;
+    color: white;
+    font-weight: bold;
+    font-size: 25px;
+    text-decoration: none;
+  }
+  .botm_line a{
+    text-decoration: none;
+    color: white;
+  }
+  .botm_line a:hover{
+    background-color: rgb(49, 192, 221);
+  }
+  </style>
 </head>
 
 

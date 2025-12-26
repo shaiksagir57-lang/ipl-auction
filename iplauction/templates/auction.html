@@ -1,34 +1,1437 @@
 <!-- auction/templates/auction.html -->
 
+
+
+<!--------------------------------------------------------------------------------->
+
+
 {% load static %}
-
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Auction Page</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
-    <script src="https://kit.fontawesome.com/20c5629a29.js" crossorigin="anonymous"></script>
-    <style>
-        /**/
-        form {
-            margin-top: 20px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML with Basic JavaScript</title>
+</head>
+<style>
+    body{
+        background-color: #282B30;
+        background-color: #212121;
+        position: fixed;
+        padding: 5px;
+        justify-content: 
+        center;
+    }
+    .navbar{
+      background-color: rgb(94, 90, 90);
+      font-size: 14px;
+      text-align: center;
+      color: white;
+    }
+    .Home{
+        
+        background-size: 100vh;
+        display: flex;
+        flex: 1;
+        
+
+    }
+    .sectionA{
+        flex: 1;
+        
+        height: 100vh;
+        overflow: hidden;
+        margin: 5px ;
+        
+    }
+    .A-box1, .A-box2 {
+        flex: 1; /* each box takes equal space inside sectionA */
+        width: 100%;
+    }
+    .A-box1{
+        
+        margin: 5px;
+        border: white;
+        border-radius: 5px;
+        padding: 10px;
+        width: 738px;
+        background-color: #2e2e2e;
+        -webkit-box-shadow: 0 10px 6px -6px #777;
+	   -moz-box-shadow: 0 10px 6px -6px #777;
+	        box-shadow: 0 10px 6px -6px #777;
+          margin-bottom: 10px;
+        
+        
+    }
+    .A-box2{
+        margin: 5px;
+        border-radius: 5px;
+     width: 750px;
+     margin-top: 30px;
+     
+        
+    }
+    .A-box3{
+      
+      margin-bottom: 20px;
+      
+      
+    }
+    
+    .A-box3 .boxx3{
+      width: 720px;
+      display: flex;
+      flex: 1;
+      margin-left: 10px;
+    }
+
+    .A-box3 h1{
+      text-align: center;
+      margin-bottom: 0px;
+      margin-top: 30px;
+      padding-top: 10px;
+      
+      font-size: 12px !important;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .A-box3 h1{
+      font-size: 20px;
+    }
+ 
+    .A-box3 p{
+      color: white;
+      font-size: 12px;
+      padding: 5px;
+       flex: 2;
+      text-align: center !important;
+      align-items: center;
+      background-color: #2e2e2e;
+    }
+
+    .sectionB{
+        flex: 1;
+        position: relative;
+        height: 100vh;
+        margin-right: 0px;
+        margin-left: 50px !important;
+        overflow: hidden;
+        margin: 5px ;
+        
+        margin-bottom: 5px;
+    }
+
+    .player-card {
+        position: relative;
+        display: flex; /* to allow absolute positioning of the image inside */
+        width: cover;
+        height: 254px;
+        
+        margin: 10px !important;
+        padding: 10px;
+    }
+    .profile-card {
+  display: flex;
+  width: 500px;
+  height: 220px;
+  
+  position: fixed; /* fixed position as you requested */
+  top: 10px; /* adjust to your desired vertical position */
+  left: 50%; /* center horizontally */
+  transform: translateX(-50%);
+  z-index: 1; /* behind the image */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  left: 65%;
+  border: 5px solid white;
+  border-radius: 5px;
+  position: absolute;
+  padding: 10px;
+  
+}
+.player-img {
+  position: absolute;
+  top: -10px; /* overflow above the card */
+  left: -10%;
+  transform: translateX(-50%);
+  height: 400px;
+  width: 300px;
+  max-width: 600px;
+  padding-right: 50px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  z-index: 2; /* on top of the card */
+}
+
+</style>
+<style>
+  /* From Uiverse.io by 00Kubi */ 
+
+
+.container {
+position: relative;
+width: 190px;
+height: 254px;
+transition: 200ms;
+}
+
+.container:active {
+width: 180px;
+height: 245px;
+}
+
+#card {
+position: fixed;
+inset: 0;
+z-index: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+border-radius: 20px;
+transition: 700ms;
+background: linear-gradient(45deg, #1a1a1a, #262626);
+border: 2px solid rgba(255, 255, 255, 0.1);
+overflow: hidden;
+box-shadow:
+0 0 20px rgba(0, 0, 0, 0.3),
+inset 0 0 20px rgba(0, 0, 0, 0.2);
+
+}
+
+
+.card-content {
+position: relative;
+width: 100%;
+height: 100%;
+}
+
+#prompt {
+bottom: 100px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 20;
+font-size: 16px;
+font-weight: 600;
+letter-spacing: 2px;
+transition: 300ms ease-in-out;
+position: absolute;
+text-align: center;
+color: rgba(255, 255, 255, 0.7);
+text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+
+}
+
+.title {
+opacity: 0;
+transition: 300ms ease-in-out;
+position: absolute;
+font-size: 28px;
+font-weight: 800;
+letter-spacing: 4px;
+text-align: center;
+width: 100%;
+padding-top: 20px;
+background: linear-gradient(45deg, #00ffaa, #00a2ff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 0 15px rgba(0, 255, 170, 0.3));
+text-shadow:
+0 0 10px rgba(92, 103, 255, 0.5),
+0 0 20px rgba(92, 103, 255, 0.3);
+}
+
+.subtitle {
+position: absolute;
+bottom: 40px;
+width: 100%;
+text-align: center;
+font-size: 12px;
+letter-spacing: 2px;
+transform: translateY(30px);
+color: rgba(255, 255, 255, 0.6);
+}
+
+.highlight {
+color: #00ffaa;
+margin-left: 5px;
+background: linear-gradient(90deg, #5c67ff, #ad51ff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+font-weight: bold;
+}
+
+.glowing-elements {
+position: absolute;
+inset: 0;
+pointer-events: none;
+}
+
+.glow-1,
+.glow-2,
+.glow-3 {
+position: absolute;
+width: 100px;
+height: 100px;
+border-radius: 50%;
+background: radial-gradient(
+circle at center,
+rgba(0, 255, 170, 0.3) 0%,
+rgba(0, 255, 170, 0) 70%
+);
+filter: blur(15px);
+opacity: 0;
+transition: opacity 0.3s ease;
+}
+
+.glow-1 {
+top: -20px;
+left: -20px;
+}
+.glow-2 {
+top: 50%;
+right: -30px;
+transform: translateY(-50%);
+}
+.glow-3 {
+bottom: -20px;
+left: 30%;
+}
+
+.card-particles span {
+position: absolute;
+width: 3px;
+height: 3px;
+background: #00ffaa;
+border-radius: 50%;
+opacity: 0;
+transition: opacity 0.3s ease;
+}
+
+/* Hover effects */
+.tracker:hover ~ #card .title {
+opacity: 1;
+transform: translateY(-10px);
+}
+
+.tracker:hover ~ #card .glowing-elements div {
+opacity: 1;
+}
+
+.tracker:hover ~ #card .card-particles span {
+animation: particleFloat 2s infinite;
+}
+
+@keyframes particleFloat {
+0% {
+transform: translate(0, 0);
+opacity: 0;
+}
+50% {
+opacity: 1;
+}
+100% {
+transform: translate(calc(var(--x, 0) * 30px), calc(var(--y, 0) * 30px));
+opacity: 0;
+}
+}
+
+/* Particle positions */
+.card-particles span:nth-child(1) {
+--x: 1;
+--y: -1;
+top: 40%;
+left: 20%;
+}
+.card-particles span:nth-child(2) {
+--x: -1;
+--y: -1;
+top: 60%;
+right: 20%;
+}
+.card-particles span:nth-child(3) {
+--x: 0.5;
+--y: 1;
+top: 20%;
+left: 40%;
+}
+.card-particles span:nth-child(4) {
+--x: -0.5;
+--y: 1;
+top: 80%;
+right: 40%;
+}
+.card-particles span:nth-child(5) {
+--x: 1;
+--y: 0.5;
+top: 30%;
+left: 60%;
+}
+.card-particles span:nth-child(6) {
+--x: -1;
+--y: 0.5;
+top: 70%;
+right: 60%;
+}
+
+#card::before {
+content: "";
+background: radial-gradient(
+circle at center,
+rgba(0, 255, 170, 0.1) 0%,
+rgba(0, 162, 255, 0.05) 50%,
+transparent 100%
+);
+filter: blur(20px);
+opacity: 0;
+width: 150%;
+height: 150%;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+transition: opacity 0.3s ease;
+}
+
+.tracker:hover ~ #card::before {
+opacity: 1;
+}
+
+.tracker {
+position: absolute;
+z-index: 200;
+width: 100%;
+height: 100%;
+}
+
+.tracker:hover {
+cursor: pointer;
+}
+
+.tracker:hover ~ #card #prompt {
+opacity: 0;
+}
+
+.tracker:hover ~ #card {
+transition: 300ms;
+filter: brightness(1.1);
+}
+
+.container:hover #card::before {
+transition: 200ms;
+content: "";
+opacity: 80%;
+}
+
+.canvas {
+perspective: 800px;
+inset: 0;
+z-index: 200;
+position: absolute;
+display: grid;
+grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+gap: 0px 0px;
+grid-template-areas:
+"tr-1 tr-2 tr-3 tr-4 tr-5"
+"tr-6 tr-7 tr-8 tr-9 tr-10"
+"tr-11 tr-12 tr-13 tr-14 tr-15"
+"tr-16 tr-17 tr-18 tr-19 tr-20"
+"tr-21 tr-22 tr-23 tr-24 tr-25";
+}
+
+.tr-1 {
+grid-area: tr-1;
+}
+
+.tr-2 {
+grid-area: tr-2;
+}
+
+.tr-3 {
+grid-area: tr-3;
+}
+
+.tr-4 {
+grid-area: tr-4;
+}
+
+.tr-5 {
+grid-area: tr-5;
+}
+
+.tr-6 {
+grid-area: tr-6;
+}
+
+.tr-7 {
+grid-area: tr-7;
+}
+
+.tr-8 {
+grid-area: tr-8;
+}
+
+.tr-9 {
+grid-area: tr-9;
+}
+
+.tr-10 {
+grid-area: tr-10;
+}
+
+.tr-11 {
+grid-area: tr-11;
+}
+
+.tr-12 {
+grid-area: tr-12;
+}
+
+.tr-13 {
+grid-area: tr-13;
+}
+
+.tr-14 {
+grid-area: tr-14;
+}
+
+.tr-15 {
+grid-area: tr-15;
+}
+
+.tr-16 {
+grid-area: tr-16;
+}
+
+.tr-17 {
+grid-area: tr-17;
+}
+
+.tr-18 {
+grid-area: tr-18;
+}
+
+.tr-19 {
+grid-area: tr-19;
+}
+
+.tr-20 {
+grid-area: tr-20;
+}
+
+.tr-21 {
+grid-area: tr-21;
+}
+
+.tr-22 {
+grid-area: tr-22;
+}
+
+.tr-23 {
+grid-area: tr-23;
+}
+
+.tr-24 {
+grid-area: tr-24;
+}
+
+.tr-25 {
+grid-area: tr-25;
+}
+
+.tr-1:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(20deg) rotateY(-10deg) rotateZ(0deg);
+}
+
+.tr-2:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(20deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.tr-3:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg);
+}
+
+.tr-4:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(20deg) rotateY(5deg) rotateZ(0deg);
+}
+
+.tr-5:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(20deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.tr-6:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(10deg) rotateY(-10deg) rotateZ(0deg);
+}
+
+.tr-7:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(10deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.tr-8:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(10deg) rotateY(0deg) rotateZ(0deg);
+}
+
+.tr-9:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(10deg) rotateY(5deg) rotateZ(0deg);
+}
+
+.tr-10:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(10deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.tr-11:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(0deg) rotateY(-10deg) rotateZ(0deg);
+}
+
+.tr-12:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(0deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.tr-13:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+}
+
+.tr-14:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(0deg) rotateY(5deg) rotateZ(0deg);
+}
+
+.tr-15:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(0deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.tr-16:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-10deg) rotateY(-10deg) rotateZ(0deg);
+}
+
+.tr-17:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-10deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.tr-18:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-10deg) rotateY(0deg) rotateZ(0deg);
+}
+
+.tr-19:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-10deg) rotateY(5deg) rotateZ(0deg);
+}
+
+.tr-20:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-10deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.tr-21:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-20deg) rotateY(-10deg) rotateZ(0deg);
+}
+
+.tr-22:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-20deg) rotateY(-5deg) rotateZ(0deg);
+}
+
+.tr-23:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-20deg) rotateY(0deg) rotateZ(0deg);
+}
+
+.tr-24:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-20deg) rotateY(5deg) rotateZ(0deg);
+}
+
+.tr-25:hover ~ #card {
+transition: 125ms ease-in-out;
+transform: rotateX(-20deg) rotateY(10deg) rotateZ(0deg);
+}
+
+.noselect {
+-webkit-touch-callout: none;
+/* iOS Safari */
+-webkit-user-select: none;
+/* Safari */
+/* Konqueror HTML */
+-moz-user-select: none;
+/* Old versions of Firefox */
+-ms-user-select: none;
+/* Internet Explorer/Edge */
+user-select: none;
+/* Non-prefixed version, currently
+            supported by Chrome, Edge, Opera and Firefox */
+}
+
+.card-glare {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+125deg,
+rgba(255, 255, 255, 0) 0%,
+rgba(255, 255, 255, 0.05) 45%,
+rgba(255, 255, 255, 0.1) 50%,
+rgba(255, 255, 255, 0.05) 55%,
+rgba(255, 255, 255, 0) 100%
+);
+opacity: 0;
+transition: opacity 300ms;
+}
+
+.cyber-lines span {
+position: absolute;
+background: linear-gradient(
+90deg,
+transparent,
+rgba(92, 103, 255, 0.2),
+transparent
+);
+}
+
+.cyber-lines span:nth-child(1) {
+top: 20%;
+left: 0;
+width: 100%;
+height: 1px;
+transform: scaleX(0);
+transform-origin: left;
+animation: lineGrow 3s linear infinite;
+}
+
+.cyber-lines span:nth-child(2) {
+top: 40%;
+right: 0;
+width: 100%;
+height: 1px;
+transform: scaleX(0);
+transform-origin: right;
+animation: lineGrow 3s linear infinite 1s;
+}
+
+.cyber-lines span:nth-child(3) {
+top: 60%;
+left: 0;
+width: 100%;
+height: 1px;
+transform: scaleX(0);
+transform-origin: left;
+animation: lineGrow 3s linear infinite 2s;
+}
+
+.cyber-lines span:nth-child(4) {
+top: 80%;
+right: 0;
+width: 100%;
+height: 1px;
+transform: scaleX(0);
+transform-origin: right;
+animation: lineGrow 3s linear infinite 1.5s;
+}
+
+.corner-elements span {
+position: absolute;
+width: 15px;
+height: 15px;
+border: 2px solid rgba(92, 103, 255, 0.3);
+}
+
+.corner-elements span:nth-child(1) {
+top: 10px;
+left: 10px;
+border-right: 0;
+border-bottom: 0;
+}
+
+.corner-elements span:nth-child(2) {
+top: 10px;
+right: 10px;
+border-left: 0;
+border-bottom: 0;
+}
+
+.corner-elements span:nth-child(3) {
+bottom: 10px;
+left: 10px;
+border-right: 0;
+border-top: 0;
+}
+
+.corner-elements span:nth-child(4) {
+bottom: 10px;
+right: 10px;
+border-left: 0;
+border-top: 0;
+}
+
+.scan-line {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+to bottom,
+transparent,
+rgba(92, 103, 255, 0.1),
+transparent
+);
+transform: translateY(-100%);
+animation: scanMove 2s linear infinite;
+}
+
+@keyframes lineGrow {
+0% {
+transform: scaleX(0);
+opacity: 0;
+}
+50% {
+transform: scaleX(1);
+opacity: 1;
+}
+100% {
+transform: scaleX(0);
+opacity: 0;
+}
+}
+
+@keyframes scanMove {
+0% {
+transform: translateY(-100%);
+}
+100% {
+transform: translateY(100%);
+}
+}
+
+/* Modyfikacja istniejących styli */
+#card:hover .card-glare {
+opacity: 1;
+}
+
+.corner-elements span {
+transition: all 0.3s ease;
+}
+
+#card:hover .corner-elements span {
+border-color: rgba(92, 103, 255, 0.8);
+box-shadow: 0 0 10px rgba(92, 103, 255, 0.5);
+}
+
+.canvas {
+  position: absolute;
+}
+
+
+
+
+</style>
+<style>
+  .player-img1{
+    height: 200px;
+    width: 200px;
+    align-items: center !important;
+    opacity: 70%;
+  }
+</style>
+<style>
+  .box2 {
+  
+  display: flex;
+  justify-content: center;
+  
+  margin-top: 5px !important;
+  background-color: #212121;
+}
+.box3 {
+ 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top:5px ;
+}
+
+.box2 p1 {
+  font-size: 6px;
+  
+  padding: 8px;
+}
+
+.box2 p2 {
+  font-size: 8px;
+  text-align: left;
+}
+
+.box2 .sub-box1,
+.box2 .sub-box2,
+.box2 .sub-box3 {
+  flex: 1; /* makes all sub-boxes equal width */
+  display: flex;
+  flex-direction: column;
+  align-items: left; /* center text horizontally */
+  color: rgb(48, 130, 21);
+  min-height: 0px;
+  text-align: left; 
+  padding-bottom: 3px;
+  /* optional: same height */
+}
+
+
+.box2 p2{
+  align-items: left;
+  text-align: left;
+  font-size: 11px;
+  padding-left: 5px;
+  color: white;
+}
+
+.box2 p1{
+  align-items: left;
+  text-align: left;
+  font-size: 8px;
+  padding-left: 5px;
+  color: white;
+}
+
+.box2{
+  
+  align-items: left;
+  text-align: left;
+  padding-left: 10px;
+  padding-right: 10px;
+  
+}
+
+.box3 .sub-box1,
+.box3 .sub-box2,
+.box3 .sub-box3 {
+  flex: 1; /* makes all sub-boxes equal width */
+  display: flex;
+  flex-direction: column;
+  align-items: left; /* center text horizontally */
+  color: white;
+  min-height: 0px;
+  text-align: left; /* optional: same height */
+}
+h1 {
+  color: white;
+}
+.box3 h1 {
+  font-size: 12px;
+  color: white;
+}
+.box3 p1 {
+  font-size: 10px;
+}
+
+p3 {
+  font-size: 8px;
+
+  color: yellow;
+}
+
+.box4{
+  background-color: #00ffaa
+}
+
+
+.box4 h3{
+  text-align:center;
+	position:relative;
+	
+  color: #000;
+
+}
+.box4 {
+	width:70%;
+	height:200px;
+	background-color: #00ffaa;
+  width: 100%;
+  margin-left: 10px;
+	overflow: hidden;
+}
+.effect1{
+	-webkit-box-shadow: 0 10px 6px -6px #777;
+	   -moz-box-shadow: 0 10px 6px -6px #777;
+	        box-shadow: 0 10px 6px -6px #777;
+}
+
+
+.sub-box1 {
+  background-color:;
+}
+.sub-box2 {
+  background-color:;
+}
+.sub-box3 {
+  background-color:;
+}
+
+/*******************************/
+/*
+percentage=body
+*/
+percentage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background-color: #292929;
+}
+
+.p-block {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+
+.p-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: calc(100% - 50px);
+  height: calc(100% - 50px);
+  border-radius: 50%;
+  background-color: #292929;
+  box-shadow: 0 0 5px 3px #222121;
+}
+
+.p-box::before {
+  position: absolute;
+  content: "";
+  width: calc(100% + 20px);
+  height: calc(100% + 20px);
+  border-radius: 50%;
+  border: 1px solid #353535;
+}
+
+.p-box .number span {
+  color: #e9e9e9;
+}
+
+.p-box .number .num {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.p-box .number .sub {
+  font-size: 10px;
+}
+
+.p-box .title {
+  font-size: 10px;
+  color: #9b9b9b;
+}
+
+.dots {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 110%;
+  border-radius: 50%;
+  transition:
+    2s transform,
+    2s opacity ease;
+  padding: 10px !important;
+  margin: 10px;
+}
+
+.dots::after {
+  position: absolute;
+  content: "";
+  width: 10px;
+  height: 10px;
+  top: 5px;
+  left: 50%;
+  border-radius: 50%;
+  background-color: #b7b5b5;
+  box-shadow: 0 0 5px 2px #585858;
+  transform: translateX(-50%);
+  background-color: yellow;
+}
+
+.svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  transform: rotate(-90deg);
+}
+
+.circle {
+  stroke: url(#gradientStyle);
+  stroke-width: 4px;
+  stroke-dasharray: 503;
+  stroke-dashoffset: 503;
+  animation-duration: 2s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  transition: 2s stroke-dashoffset;
+}
+/*****/
+.p-block1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+ 
+}
+.inside-cont{
+  
+  width: 500px;
+}
+.inside-cont p{
+  color: red;
+  margin-bottom: 0px !important;
+}
+
+.inside-cont h1{
+  
+  margin-bottom: 0px !important;
+  margin-top: 0px;
+}
+
+.box2 p1{
+
+}
+</style>
+<style>
+  .section_box{
+            display: flex;
+           text-align: center; 
+            padding:5px !important;
+            margin: 5px;
+            width:120%;
+           /* align-items: center; */
+            
+          /*  box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
+        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
+            border-radius: 10px; */
+            -webkit-box-shadow: 0 10px 6px -6px #777;
+	   -moz-box-shadow: 0 10px 6px -6px #777;
+	        box-shadow: 0 10px 6px -6px #777;
+            
+            height: 250px;
+            background-color: #2e2e2e;
+            
+        }
+        .sectionn {
+        padding: 10px;
+        align-items: center;
+        display: block;
+        text-align: center;
+        justify-content: center;
+        margin: 10px;
+        width: 280px;
+        border-radius: 10px;
+          
+       height: 90%;
+        }
+        .sectionn h1{
+            font-size: 20px;
+        }
+        .sectionnn {
+        padding-top: 5px;
+        text-align: center;
+        align-items: center;
+        width: 240px;
+        height: 94%;
+        border-radius: 10px;
+        
+        
+        }
+        .sectionnn h1{
+            font-size: 20px;
+        }
+        .sectionnn .articlee{
+            color: #03F8D9;
+            margin-bottom: 0px !important;
+            font-size: 11px;
+            padding: 5px;
+            
+        }
+        .containerr{
+          padding: 10px;
+          margin: 10px;
+          width: 90%;
+        }
+</style>
+<!--Button-->
+<style>
+  .btn {
+  display: grid;
+  place-items: center;
+ /* background: #e3edf7;*/
+  
+  border-radius: 10px;
+ /* box-shadow: 3px 3px 10px -1px rgba(0,0,0,0.15),
+	      -6px -6px 10px -1px rgba(255,255,255,0.7);*/
+  border: 1px solid rgba(0,0,0,0);
+  cursor: pointer;
+  transition: transform 0.5s;
+  height: 100px !important;
+  text-align: center !important;
+  align-items: center !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box !important;
+  padding: 5px;
+  
+}
+.btn span{
+  
+}
+.btn:hover {
+  box-shadow: inset 4px 4px 6px -1px rgba(0,0,0,0.2),
+	      inset -4px -4px 6px -1px rgba(255,255,255,0.7),
+	      -0.5px -0.5px 0px rgba(255,255,255,1),
+	      0.5px 0.5px 0px rgba(0,0,0,0.15),
+	      0px 12px 10px -10px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.1);
+  transform: translateY(0.5em);
+}
+
+.btn svg {
+  transition: transform 0.5s;
+}
+
+.btn:hover svg {
+  transform: scale(0.9);
+  fill: #333333;
+}
+.team-box {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px; /* Adjust as needed 
+        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
+            inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/
+        
+        border-radius: 10px;
+        width: 720px;
+        gap: 10px;
+        flex: 1;
+        height: 100%;
+        flex-grow: 4;
+        cursor: pointer;
+        flex-wrap: wrap;
+        
+        
+    }
+
+ .team-container{
+  margin: 10px;
+ }
+
+ .team-box button{
+  height: 60px !important;
+  width: 100px !important;
+  z-index: 1 !important;
+  flex: 0 0 calc(25% - 10px); /* ✅ 4 per row */
+  background-size: contain !important;  
+  background-position: center;
+  background-repeat: no-repeat;
+  
+
+ }
+
+ .team-box button span{
+ 
+  text-align: right !important;
+  font-size: 10px;
+ }
+.team-span{
+  background-color: rgb(4, 4, 4);
+  color: white;
+  font-weight: 900;
+  
+  
+}
+</style>
+<!--LIVEFEED-->
+<style>
+
+.live-text {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: auto;
+  padding: 1px;
+  line-height: 19px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;          /* prevent text overflow */
+  white-space: normal;       /* ✅ allow text wrapping */
+  
+  margin-bottom: 0px !important;
+  width:100% !important;
+  
+}
+.pre {
+  display: flex;
+  flex-direction: row;
+  align-items: left;
+  text-wrap: nowrap;
+  white-space: pre;
+  background-color: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-size: 10px;
+  margin-bottom: 0px;
+
+           /* ✅ fix layout */
+  
+}
+.pre code:nth-child(1) {
+  color: #575757;
+}
+.pre code:nth-child(2) {
+  color: #e34ba9;
+}
+.cmd {
+  height: 19px;
+  position: relative;
+  display: flex;
+  align-items: left;
+  flex-direction: row;
+  
+}
+.cmd::before {
+  content: attr(data-cmd);
+  position: relative;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  background-color: transparent;
+  animation: inputs 8s steps(22) infinite;
+  
+  
+}
+.cmd::after {
+  content: "";
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  border-right: 0.15em solid #e34ba9;
+  animation: cursor 0.5s step-end infinite alternate, blinking 0.5s infinite;
+  
+}
+
+@keyframes blinking {
+  20%,
+  80% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0);
+  }
+}
+@keyframes cursor {
+  50% {
+    border-right-color: transparent;
+  }
+}
+@keyframes inputs {
+  0%,
+  100% {
+    width: 0;
+  }
+  10%,
+  90% {
+    width: 58px;
+  }
+  30%,
+  70% {
+    width: 335px;
+    max-width: max-content;
+  }
+}
+@keyframes clipboard-check {
+  100% {
+    color: #fff;
+    d: path(
+      "M 9 5 H 7 a 2 2 0 0 0 -2 2 v 12 a 2 2 0 0 0 2 2 h 10 a 2 2 0 0 0 2 -2 V 7 a 2 2 0 0 0 -2 -2 h -2 M 9 5 a 2 2 0 0 0 2 2 h 2 a 2 2 0 0 0 2 -2 M 9 5 a 2 2 0 0 1 2 -2 h 2 a 2 2 0 0 1 2 2 m -6 9 l 2 2 l 4 -4"
+    );
+  }
+}
+
+</style>
+<style>
+    .button1 {
+  color: #090909;
+  font-weight: bold;
+  padding: 0.7em 1.7em;
+  font-size: 18px;
+  border-radius: 0.5em;
+  background: #e8e8e8;
+  cursor: pointer;
+  border: 1px solid #e8e8e8;
+  transition: all 0.3s;
+  box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
+  height: 100px;
+  width: 100px;
+}
+
+.button1:hover {
+  border: 1px solid white;
+}
+
+.button1:active {
+  box-shadow: 4px 4px 12px #c5c5c5, -4px -4px 12px #ffffff;
+}
+.cardd{
+    
+}
+form {
+            width: 300px;
+            padding: 5px;
+            margin-left: 100px;
             padding-bottom: 20px;
-            text-align: center;
+            text-align: center !important;
+            align-items: center !important;
             background-color: transparent;
+            
             border: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
         inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
+      /*  box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
+        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);*/
+        -webkit-box-shadow: 0 10px 6px -6px #777;
+	   -moz-box-shadow: 0 10px 6px -6px #777;
+	        box-shadow: 0 10px 6px -6px #777;
         }
         
         form label {
             display: block;
             margin-bottom: 5px;
             background-color: transparent;
+            align-items: center;
+            
         }
         
         form input[type="text"],
@@ -41,7 +1444,7 @@
             color: #ccc;
         }
         
-        form button {
+        form .button1 {
             background-color: #4CAF50;
             color: white;
             border: none;
@@ -49,348 +1452,277 @@
             text-align: center;
             text-decoration: none;
             display: inline-block;
-            font-size: 16px;
+            font-size: 12px;
             cursor: pointer;
             border-radius: 5px;
+
         }
         
         form button:hover {
             background-color: #45a049;
         }
         .form_cont{
-            background-color: transparent;
+            width: 300px;
+            
+            background-color: rebeccapurple;
+            
 
         }
         .form_box{
                 border-radius: 10px;
                 padding: 15px;
-                
-        }
-        /**/
-        .section_box{
-            display: flex;
-            text-align: center;
-            padding:10px;
-            width: 100%;
-            
-            box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-            border-radius: 10px;
-        }
-        .sectionn {
-        
-        
-        padding: 10px;
-        align-items: center;
-        display: block;
-        text-align: center;
-        justify-content: center;
-        margin-right: 10px;
-        width: 100%;
-        border-radius: 10px;
-        }
-        .sectionn h1{
-            font-size: 20px;
-        }
-        .sectionnn {
-         
-        
-        padding-top: 5px;
-        text-align: center;
-        align-items: center;
-        width: 100%;
-        border-radius: 10px;
-        }
-        .sectionnn h1{
-            font-size: 20px;
-        }
-        .sectionnn .articlee{
-            color: #03F8D9;
-            margin-bottom: 0px !important;
-            
-        }
-        .team-box {
-        display: flex;
-        justify-content: space-around;
-        margin-top: 10px; /* Adjust as needed */
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-            inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        padding: 10px;
-        border-radius: 10px;
-    }
+               
+                align-items: center;
+                justify-content: center;
+                text-align: center;
 
+        }
+</style>
 
-    .team-button {
-        background-color:  #1F242A; /* #29ECFF Green color, change as needed */
-        color: #abf9f7;
-        font-weight: bold;
-        border: none;
-        padding: 10px 20px;
-        text-align: center;
-        text-decoration: none;
-        display: inline-block;
-        font-size: 16px;
-        margin: 5px; /* Adjust the margin to add space between buttons */
-        cursor: pointer;
-        border-radius: 5px;
-        background-size: cover;
-    background-position: center;
-    }
-    button.team-button:hover {
-    background-color: #29ECFF;
-    /* Change to the desired color on hover */
-    background-image: none !important;
-    color: #1F242A !important;
-
-   }
-   /**/
-   article {
-        float: bottom;
-        width: 100%;
-        
-        background: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-            inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-
-        margin: 0px ;
-        margin-bottom: 10px;
-        padding: 1%;
-        text-align: center;
-        color: #03F8D9;
-        font-weight: bold;
-        overflow: hidden;
-        border-radius: 15px;
-    }
-
-    .articlee {
-        float: bottom;
-         width:100%;
-         background: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-            inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        margin: 2px ;
-        margin-bottom: 0px !important;
-        padding: 2%;
-        
-        text-align: center;
-        color: #03F8D9;
-        overflow: hidden;
-        border-radius: 15px;
-    }
+<style>
+  .bidteam-box{
     
+    text-align: center;
+    margin: 20px;
+  }
 
-    @media all and (max-width: 900px) {
-    article {
-        width: 48%
-    }}
+  .bidteam-box .biding-name p{
+    color: white;
+     margin-bottom: 0px;
 
-    @media all and (max-width: 900px) {
-    .articlee {
-        width: 48%
-    }}
-   /**/
-   /*card*/
-    .cardd{
-        display: flex;
-        align-items: center;
-        text-align: center;
-        justify-content: center;
-        border: 10px solid transparent;
-        margin: 0px;
-        padding: 0px;
-        border-radius: 10px;
-        box-shadow: inset 10px 10px 10px -1px rgba(10, 99, 169, 0.16) rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        background-color: transparent;
-    }
-    .cardd:hover{
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        transform: scale(1.1);
-    }
-    .profile_bid{
-       /* border:10px  inset  rgba(255, 255, 255, 0.70); */
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        border-radius: 10px;
-        width: 100%;
-    }
-    .profile_bid:hover{
-        border: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-    }
-    .profile_bid p{
-        color: #7b818c;
-    }
-    .profile_bid h2{
-        color: yellow;
-        font-size: 40px;
-        text-transform: capitalize;
-    }
-    .box{
-        padding: 10px !important;
-        margin: 10px;
-        justify-content: center ;
-        align-items: center ;
-        text-align: center ;
-        border: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        box-shadow: inset 10px 10px 10px -1px rgba(255, 255, 255, 0.70),
-        inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
-        border-radius: 15px;
-        
-    }
+  }
+  .bidteam-box .biding-name .odometer{
+    color: #ffffff;
+    font-size: 60px;
+    font-family: Orbitron;
+    letter-spacing: 4px;
     
-   /**/
-   /**/
-   .odometer{
-        font-size:50px;
-        /* position:relative;
-        left: 30%;
-        margin-top:100px;*/
-    }
-    .biding-name p{
-        color: white;
-        font-weight: bold;
-        font-size: 20px;
-    }
-    /*TOP*/
-    .biding-name{
-        font-size: 30px;
-        color: white;
-        font-weight: bold;
-        text-align: center;
-    }
-   /**/
-   body{
-        background-color: #020c21;
-    /*    background-image: url('https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/73f385ae-e909-46b9-9faf-57dc2b09b346/dddraqt-f69a79cb-7e12-4a0c-b581-2dba06365070.png/v1/fit/w_828,h_466,q_70,strp/black_material_ui_background_by_ministerkraft_dddraqt-414w-2x.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6IlwvZlwvNzNmMzg1YWUtZTkwOS00NmI5LTlmYWYtNTdkYzJiMDliMzQ2XC9kZGRyYXF0LWY2OWE3OWNiLTdlMTItNGEwYy1iNTgxLTJkYmEwNjM2NTA3MC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.UtzmPfYs0s4-l9mf1__EQeo_Pg2fsrHUJZZoqPzIU3M'); */
-      /*  background-image: url('https://assets.iplt20.com/bcci/articles/1662581418_np-iplImg.png'); */
-        background-size: cover;
-        height: 100vh;
-        width: 100%;
-   }
-   .else_cont{
-        background-image: url('');
-        background-color: white;
-        background-size: cover;
-        height: 70vh;
-        width: 100%;
-        display: flex;
-    justify-content: center;
-        align-items: center;
-        text-align: center;
-        
-   }
-   .else_cont p{
-    display: flex;
-    justify-content: center;
-        align-items: center;
-        text-align: center;
-        font-weight: bold;
-   }
-   button{
-  background-color: blue;
-  text-decoration: none;
-  border-radius: 10px;
-}
-
-.else_cont button a {
-  text-decoration: none;
-  font-size: 12px !important;
-  font-weight: bold;
-  color: white;
-}
-    </style>
-</head>
-
-
-
+    
+    
+  }
+</style>
 <body>
-    <link rel="stylesheet" href="https://github.hubspot.com/odometer/themes/odometer-theme-car.css" />
-    <script src="https://github.hubspot.com/odometer/odometer.js"></script>
-    <p class="biding-name">Auction Page</p>
-    
-    <hr>
+
+    <div class="navbar">
+      <p>Auction</p>
+    </div>
+  <div class="Home d-flex w-100">
     
     {% if players %}
-            <div class="container d-flex justify-content-center">
-                <div class="row profile_bid">
-                    <div class="col-6 d-flex justify-content-center cardd">
-                        <div class="box">
-                            <p>Player</p>
-                            <h2 class="biding-ply"> {{ players.0.name }}</h2>
-                            
-                        </div>
-                        <div class="box">
-                            {% if players.0.picture %}
-                                <img src="{{ players.0.picture.url }}" alt="{{ players.0.name }} Logo" style="max-width: 110px; max-height: 100px;padding-bottom: 5px;">
-                            {% else %}
-                                <h1 style="font-weight: bold;font-size: 20px;color: #7b818c;">No Logo</h1>
-                            {% endif %}
-                                <p style="padding-top: 5px;">Base Price: <span class="biding-p" style="color: white;font-weight: bold;"> {{ players.0.base_price }}</span></p>
-                        </div>
+        <div class="sectionA  d-flex flex-column" style="flex: 2;">
+          <h1></h1>
+          <div class="A-box1 d-flex align-items-center justify-content-center">
+            <div class="player-card col-12 ">
+              <div class="profile-card d-flex flex-column col-12">
+                <div class="inside-cont d-flex flex-row" >
+                  <p>ID : {{ players.0.id }}</p>
+                  <h1>{{ players.0.name }}</h1>
+                  <div >
+                    <div class="box2 d-flex flex-column col-12">
+                      <div class="sub-box1 col-4">
+                        <p1>Team</p1>
+                        <p2>{{players.0.international_team_name}}</p2>
+                      </div>
+                      <div class="sub-box2 col-4">
+                        
+                        <p1>Player-Type</p1>
+                        
+                        <p2>{{players.0.batting_style }}</p2>
+                      </div>
+                      <div class="sub-box3 col-4">
+                        
+                        <p1>Base Price</p1>
+                        
+                        <p2>{{players.0.base_price }}</p2>
+                      </div>
+                      <div class="sub-box3 col-4">
+                        
+                        <p1>BGMI TEAM</p1>
+                        
+                        <p2>{{players.0.bgmi_team_name }}</p2>
+                      </div>
                     </div>
-                    <div class="col-6 d-flex cardd justify-content-center ">
-                        <div class="bidteam-box" id="bidteamBox">
-                            <div class="biding-name">
-                                <p >LIVE BIDDING: <span id="liveBiddingAmount">
-                                <div id="odometer" class="odometer">{{ players.0.base_price }} </div>
-                                </span></p>
-                            </div>
-                        </div>
+                    <div class="box3 d-flex flex-column col-12" >
+                      <div class="p-block1 sub-box1 col-8" >
+                        <h1>heading</h1>
+                        
+                          <div class="live-text" >
+                            <pre class="pre"  >
+                              <code>-&nbsp;</code>
+                              <code>Introducing&nbsp;</code>
+                              <code class="cmd"  data-cmd="{{ players.0.name }} a stylish {{players.0.batting_style}} batsmen from {{players.0.international_team_name}}"></code>
+                            </pre>
+                            <pre class="pre"  >
+                              <code>-&nbsp;</code>
+                              <code>&nbsp;</code>
+                              <code class="cmd"   data-cmd="Stepping into the spotlight, the game-changer himself"></code>
+                            </pre>
+                          
+                          </div>
+                          
+                      </div>
+                      <!--
+                      <div class="p-block sub-box2 col-4">
+                        <div class="box4 effect1">
+                          <h3>Effect 1 ksnndnkkbdjbjbdjbdjbj</h3>
+                          <p>hshsgjhshsgjgskskhhkshks</p>
+                          </div>
+                        
+                      </div>
+                      -->
+                      
                     </div>
+                  </div>
                 </div>
-           </div>
-        <hr>
-            <div class="container d-flex justify-content-center">
-                <div class="row">
-                    <div class="d-flex">
+                <div class="portion-a col-6 p-3" style="text-align:bottom;">
+                    
+                  </div>
+                  <div class="portion-b col-6 p-3">
+                    
+                      <div class="player-img">
+                        <div class="container noselect">
+                          <div class="canvas">
+                            <div class="tracker tr-1"></div>
+                            <div class="tracker tr-2"></div>
+                            <div class="tracker tr-3"></div>
+                            <div class="tracker tr-4"></div>
+                            <div class="tracker tr-5"></div>
+                            <div class="tracker tr-6"></div>
+                            <div class="tracker tr-7"></div>
+                            <div class="tracker tr-8"></div>
+                            <div class="tracker tr-9"></div>
+                            <div id="card">
+                              <div class="card-content">
+                                <div class="card-glare">
+
+                                </div>
+                            
+                                <div class="cyber-lines">
+                                  <span></span><span></span><span></span><span></span>
+                                </div>
+                                
+                                {% if players.0.picture %}
+                                <img src="{{ players.0.picture.url }}" alt="{{ players.0.name }} Logo" class="player-img1" >
+                                {% else %}
+                                    <h1 style="font-weight: bold;font-size: 20px;color: #7b818c;">No Logo</h1>
+                                {% endif %}
+                                
+                                <div class="title">{{ players.0.name }}<br />CARD</div>
+                                <div class="glowing-elements">
+                                  <div class="glow-1"></div>
+                                  <div class="glow-2"></div>
+                                  <div class="glow-3"></div>
+                                </div>
+                                <div class="subtitle">
+                                  
+                                  <span class="highlight">{{ players.0.name }}</span>
+                                </div>
+                                <div class="card-particles">
+                                  <span></span><span></span><span></span> <span></span><span></span
+                                  ><span></span>
+                                </div>
+                                <div class="corner-elements">
+                                  <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="scan-line"></div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                        </div>
+                    </div>
+                  
+                      </div>
+                  </div>
+                </div>
+            </div>
+                              <!--team buttons css 1210-->
+            <div class="A-box2 d-flex align-items-center justify-content-center " >
+              <div class=" team-container d-flex justify-content-center" >
+                <h1 style="font-size:14px ; text-align: center;margin-top: 10px;">Click the Team Button to Start Bidding</h1>
+                
+                  <div class="row" >
+                    <div class="d-flex " >
                         <div class="team-box" id="teamBox">
                         {% for team in teams %}
-                            <button class="team-button" style="background-image: url('{{ team.picture.url }}');max-width: 120px; max-height: 100px;overflow: hidden;background-size: cover;" data-team="{{ team.name }}" onclick="increaseBidAmount('{{ players.0.name }}', '{{ team.name }}')">
-                            {{ team.name }} - <span id="amount_{{ team.name }}"> {{team.total_amount_spent}}</span>
+                            <button class="btn" style="background-image: url('{{ team.picture.url }}');overflow: hidden;background-size: cover;cursor: pointer;" data-team="{{ team.name }}" onclick="increaseBidAmount('{{ players.0.name }}', '{{ team.name }}')">
+                            {{ team.name }}  <span class="team-span" id="amount_{{ team.name }}" > {{team.total_amount_spent}}</span>
                             </button>
                         {% endfor %}
                         </div>
                     </div>
+                  </div>
+              </div>
+                  {% for team in teams %}
+                      {{picture}}
+                  {%endfor%}
+              </div>
+
+                <div class="A-box3 d-flex align-items-center justify-content-center" >
+                  <h1>Next Players to Watch Out..</h1>
+                 <div class="row">
+                  <div class="boxx3 d-flex">
+                  {% for player in players %}
+                    <p>{{ player.name }}</p>
+                  {% empty %}
+                    <p>No players Available for Auction</p>
+                  {% endfor %}
                 </div>
+                </div>
+                </div>
+              
             </div>
-                {% for team in teams %}
-                    {{picture}}
-                {%endfor%}
-        <hr>
-            <div class="container  d-flex justify-content-center" >
-            <div class="row section_box">
-                <div class="col-6 d-flex justify-content-center ">
-                    <div class="sectionn">
-                    <h1>LAST PLAYER BID:</h1>
-                    {% for bid in last_bids %}
-                       <!-- <P>{{ forloop.counter }}</P> -->
-                        <article>{{ bid.bidder }} bought {{ bid.player.name }} for {{ bid.amount }}</article>
-                    {% endfor %}
-                </div>
-                    
-                </div>
-                <div class="col-6 d-flex">
-                    
-                    <div class="sectionnn ">
-                    <h1 >LAST BID BY TEAM DETAILS:</h1>
-                  <article class="articlee" id="lastBidDetails"></article>
-                 <!--  <div>
-                        <article class="articlee" id="lastBidDetails"></article>
-                    </div> --> 
-                   
-                </div>
+          
+        <br/>
+      
+        <div class="sectionB d-flex" style="flex: 1.5;" >
+          <h1></h1>
+          <div class="col-6 d-flex cardd justify-content-center "  >
+            <div class="bidteam-box" id="bidteamBox">
+                <div class="biding-name">
+                    <p >LIVE BIDDING: <span id="liveBiddingAmount">
+                    <div id="odometer" class="odometer">{{ players.0.base_price }} <span> CR</span></div>
+                    </span></p>
                 </div>
             </div>
         </div>
-                
-        <hr>
-            <div style="border-radius: 10px;padding-bottom: 10px;" class="container  justify-content-center form_cont">
-                <div style="border-radius: 10px;background-color: transparent;" class="row card form_box">
+                                                <!--1130 css-->
+              <div class="containerr  d-flex justify-content-center" >
+              <div class="row section_box">
+                  <div class="col-6 d-flex justify-content-center ">
+                      <div class="sectionn">
+                      <h1>LAST PLAYER BID:</h1>
+                      {% for bid in last_bids %}
+                         <!-- <P>{{ forloop.counter }}</P> 
+                          <article>{{ bid.bidder }} bought {{ bid.player.name }} for {{ bid.amount }}</article> -->
+                          <div class="live-text">
+                            <pre class="pre">          <code>-&nbsp;</code>
+                              <code>{{ bid.bidder }}&nbsp;</code>
+                              <code class="cmd" data-cmd="bought {{ bid.player.name }} for {{ bid.amount }}"></code>
+                            </pre>
+                            
+                          </div>
+                      {% endfor %}
+                  </div>
+                      
+                  </div>
+                  <div class="col-6 d-flex">
+                      
+                      <div class="sectionnn ">
+                      <h1 >LASTEST BID TEAM</h1>
+                    <article class="articlee" id="lastBidDetails"></article>
+                   <!--  <div>
+                          <article class="articlee" id="lastBidDetails"></article>
+                      </div> --> 
+                     
+                  </div>
+                  </div>
+              </div>
+          </div>
+                  
+          
+            <div class="containerr justify-content-center " >
+                <div style="border-radius: 10px;" class="row card form_box" style="align-items: center;">
                     <form method="post" action="{% url 'bid_player' %}">
                         {% csrf_token %}
                         <input type="hidden" name="player_id" value="{{ players.0.id }}">
@@ -402,13 +1734,13 @@
                         </select>
                         <label for="amount" style="color: azure;">Bid Amount:</label>
                         <input type="text" name="amount" value="{{ players.0.base_price }}" required>
-                        <button type="submit">Submit Bid</button>
+                        <button class="button1" type="submit" style="height: 50px; width: 100px;">Submit Bid</button>
                     </form>
                 </div>
             </div>
                 
         <hr>
-    {% else %}
+        {% else %}
         
         <div class="container else_cont">
             <div class="row">
@@ -418,88 +1750,91 @@
     {% endif %}
     <br>
    
-    <footer style="align-items: center;text-align: center;">
-      <button> <a style="text-decoration: none;" href="{% url 'home' %}" class="biding-name">click to Home</a></button> 
-    </footer>
-
-    <script>
-        function nextPlayer() {
-            // Implement logic to fetch and display the next player for auction
-            // You can use JavaScript or AJAX to load the next player dynamically
-        }
-
-        
     
 
-        function increaseBidAmount(playerName, teamName) {
-    var amountInput = document.querySelector('input[name="amount"]');
-    var liveBiddingAmount = document.getElementById('liveBiddingAmount');
-    var bidderSelect = document.getElementById('bidder');
+    
+        </div>
+      </div>
+      <footer style="align-items: center;text-align: center;">
+        <button> <a style="text-decoration: none;" href="{% url 'home' %}" class="biding-name">click to Home</a></button> 
+      </footer>
+      
+      
+</body>
+<script>
+  function nextPlayer() {
+      // Implement logic to fetch and display the next player for auction
+      // You can use JavaScript or AJAX to load the next player dynamically
+  }
 
-    var currentAmount = parseFloat(amountInput.value);
-    var teamAmountSpan = document.getElementById('amount_' + teamName);
-    var teamAmount = parseFloat(teamAmountSpan.innerText);
-
-    // Check if the base amount has already been deducted
-    var baseAmountDeducted = teamAmountSpan.dataset.baseAmountDeducted === 'true';
-
-    var newBidAmount;
-
-    var biddingIncrement;
-    if (currentAmount >= 1 && currentAmount < 3) {
-        biddingIncrement = 0.25;
-    } else if (currentAmount >= 3 && currentAmount < 6) {
-        biddingIncrement = 0.5;
-    } else if (currentAmount >= 6 && currentAmount < 10) {
-        biddingIncrement = 0.75;
-    } else {
-        biddingIncrement = 1.00;
-    }
+  
 
 
-    if (!baseAmountDeducted) {
-        // Deduct the base amount only once
-        //newBidAmount = currentAmount+0.25;
-        newBidAmount=currentAmount+biddingIncrement;
-        teamAmount -= currentAmount;
-        teamAmountSpan.dataset.baseAmountDeducted = 'true';
-    } else {
-        // Deduct base amount + 0.25 for subsequent bids
-        //newBidAmount = currentAmount + 0.25;
-        newBidAmount=currentAmount+biddingIncrement;
-        //teamAmount -= currentAmount + 0.25 -0.25;
-        //teamAmount -= 0.25 ;
-        teamAmount -= biddingIncrement;
-    }
+  function increaseBidAmount(playerName, teamName) {
+var amountInput = document.querySelector('input[name="amount"]');
+var liveBiddingAmount = document.getElementById('liveBiddingAmount');
+var bidderSelect = document.getElementById('bidder');
 
-    // Update the live bidding amount
-    // liveBiddingAmount.innerText = newBidAmount;
+var currentAmount = parseFloat(amountInput.value);
+var teamAmountSpan = document.getElementById('amount_' + teamName);
+var teamAmount = parseFloat(teamAmountSpan.innerText);
 
-    setTimeout(function () {
-        odometer.innerHTML = newBidAmount;
-    }, 1000);
+// Check if the base amount has already been deducted
+var baseAmountDeducted = teamAmountSpan.dataset.baseAmountDeducted === 'true';
 
-    // Set the new bid amount in the input field
-    amountInput.value = newBidAmount;
+var newBidAmount;
 
-    // Set the last clicked or bidded team as the selected bidder
-    bidderSelect.value = teamName;
-
-    // Display the last bid details
-    var lastBidDetails = document.getElementById('lastBidDetails');
-    lastBidDetails.innerHTML += `<p>Team ${teamName} has bidded ${playerName} for ${newBidAmount}</p>`;
-
-    teamAmountSpan.innerText = teamAmount.toFixed(2);
-
-    alert(`Bid amount increased for ${teamName}`);
+var biddingIncrement;
+if (currentAmount >= 1 && currentAmount < 3) {
+  biddingIncrement = 0.25;
+} else if (currentAmount >= 3 && currentAmount < 6) {
+  biddingIncrement = 0.5;
+} else if (currentAmount >= 6 && currentAmount < 10) {
+  biddingIncrement = 0.75;
+} else {
+  biddingIncrement = 1.00;
 }
 
-        
-    
-    
-    </script>
-</body>
+
+if (!baseAmountDeducted) {
+  // Deduct the base amount only once
+  //newBidAmount = currentAmount+0.25;
+  newBidAmount=currentAmount+biddingIncrement;
+  teamAmount -= currentAmount;
+  teamAmountSpan.dataset.baseAmountDeducted = 'true';
+} else {
+  // Deduct base amount + 0.25 for subsequent bids
+  //newBidAmount = currentAmount + 0.25;
+  newBidAmount=currentAmount+biddingIncrement;
+  //teamAmount -= currentAmount + 0.25 -0.25;
+  //teamAmount -= 0.25 ;
+  teamAmount -= biddingIncrement;
+}
+
+// Update the live bidding amount
+// liveBiddingAmount.innerText = newBidAmount;
+
+setTimeout(function () {
+  odometer.innerHTML = newBidAmount + "CR";
+}, 1000);
+
+// Set the new bid amount in the input field
+amountInput.value = newBidAmount ;
+
+// Set the last clicked or bidded team as the selected bidder
+bidderSelect.value = teamName;
+
+// Display the last bid details
+var lastBidDetails = document.getElementById('lastBidDetails');
+lastBidDetails.innerHTML += `<p>Team ${teamName} has bidded ${playerName} for ${newBidAmount}</p>`;
+
+teamAmountSpan.innerText = teamAmount.toFixed(2);
+
+alert(`Bid amount increased for ${teamName}`);
+}
+
+  
+
+
+</script>
 </html>
-
-
-

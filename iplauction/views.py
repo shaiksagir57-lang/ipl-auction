@@ -1,6 +1,6 @@
 # auction/views.py
 from django.shortcuts import render, redirect
-from .models import Team, Player, Bid ,Match ,Venue
+from .models import Team, Player, Bid ,Match ,Venue ,Trophy,Tournament , PlayerTournament
 from .forms import CreateTeamForm, AddPlayerForm
 from django.shortcuts import get_object_or_404
 from django.db.models import Sum
@@ -130,6 +130,7 @@ def view_all_users(request):
 def home(request):
     posts = Post.objects.all()
     players = Player.objects.all() 
+    teams = Team.objects.all()
     sorted_players_runs = sorted(players, key=lambda x: x.runs_scored, reverse=True)
     sorted_players_wickets=sorted(players, key=lambda x: x.wickets_taken, reverse=True)
     sorted_players_average_runs = sorted(players, key=lambda x: x.average_runs_per_match(), reverse=True)
@@ -138,11 +139,11 @@ def home(request):
 
     sold_players = Bid.objects.filter(amount__gt=0)
     sorted_sold_players_top = sorted(sold_players, key=lambda x: x.amount, reverse=True)
-    top_sold_player = sorted_sold_players_top[:1]
-    top_run_scorer = sorted_players_runs[:1]
-    top_wicket_taker=sorted_players_wickets[:1]
+    top_sold_player = sorted_sold_players_top[:3]
+    top_run_scorer = sorted_players_runs[:3]
+    top_wicket_taker=sorted_players_wickets[:3]
     
-    return render(request, 'home.html',{'posts':posts,'top_run_scorer':top_run_scorer,'top_sold_player':top_sold_player,'top_wicket_taker':top_wicket_taker,'top_average_runs_player': top_average_runs_player,})
+    return render(request, 'home.html',{'teams':teams,'posts':posts,'top_run_scorer':top_run_scorer,'top_sold_player':top_sold_player,'top_wicket_taker':top_wicket_taker,'top_average_runs_player': top_average_runs_player,})
 
 def x(request):
     return render(request, 'x.html')
@@ -201,6 +202,15 @@ def homi(request):
     
     return render(request, 'homi.html')
 
+def aab(request):
+    return render(request,'aab.html')
+
+def demo1(request):
+    return render(request,'demo1.html')
+
+def aac(request):
+    return render(request,'aac.html')
+
 @login_required(login_url="/login/")
 def create_team(request):
     if request.method == 'POST':
@@ -222,9 +232,10 @@ def all_teams(request):
 def team_details(request, team_name):
     team = Team.objects.get(name=team_name)
     players = Bid.objects.filter(bidder=team)
+    trophies = team.trophies.all()
     team_amount = team.amount
     teams = Team.objects.all() 
-    return render(request, 'team_details.html', {'team': team, 'players': players, 'team_amount': team_amount,'teams': teams})
+    return render(request, 'team_details.html', {'trophies':trophies,'team': team, 'players': players, 'team_amount': team_amount,'teams': teams})
 
 @login_required(login_url="/login/")
 def add_player(request):
@@ -494,8 +505,20 @@ def initial_players(request):
 
 def player_detail(request, player_id):
     try:
+        teams = Team.objects.all()
         player = get_object_or_404(Player, pk=player_id)
-        return render(request, 'player_detail.html', {'player': player})
+        tournaments = player.tournament_stats.select_related('tournament').all()
+
+        # Count of tournaments
+        tournaments_played = tournaments.count()
+
+        # Optional: cumulative finishes
+        cumulative_finishes = sum(
+        t.total_finishes for t in tournaments
+        )
+        return render(request, 'player_detail.html', {'player': player,'teams':teams , 'tournaments': tournaments,
+        'tournaments_played': tournaments_played,
+        'cumulative_finishes': cumulative_finishes,})
     except Exception as e:
         return render(request, 'showerror.html', {'error_message': str(e)}, status=500)
 #---------------------------------------------------------------------------------------------
@@ -659,13 +682,13 @@ from .models import Player
 
 def increase_runs(request, player_id):
     player = Player.objects.get(id=player_id)
-    player.runs_scored += 1
+    player.finishes += 1
     player.save()
     return JsonResponse({'success': True})
 
 def decrease_runs(request, player_id):
     player = Player.objects.get(id=player_id)
-    player.runs_scored -= 1
+    player.finishes -= 1
     player.save()
     return JsonResponse({'success': True})
 
@@ -673,7 +696,7 @@ def save_runs(request, player_id):
     try:
         player = Player.objects.get(id=player_id)
         
-        player.runs_scored += 1  
+        player.finishes += 1  
         player.save()
         return JsonResponse({'success': True})
     except Player.DoesNotExist:
@@ -754,3 +777,110 @@ def dislike_post(request, pk):
     post.dislikes += 1
     post.save()
     return redirect('post_list')
+
+
+def trophies_all(request):
+    trophies = Trophy.objects.all()
+    return render(request, "trophies.html", {"trophies": trophies})
+
+def create_tournament(request):
+    teams = Team.objects.all()
+
+    if request.method == "POST":
+        Tournament.objects.create(
+            title=request.POST['title'],
+            year=request.POST['year'],
+            category=request.POST['category'],
+            semis_finishes=request.POST['semis_finishes'],
+            finals_finishes=request.POST['finals_finishes'],
+            winner_id=request.POST.get('winner'),
+            first_runner_id=request.POST.get('first_runner'),
+            second_runner_id=request.POST.get('second_runner'),
+            picture=request.FILES.get('picture'),
+        )
+        #return redirect('tournaments_list')
+        return redirect('all_tournaments')
+
+    return render(request,"tournament_create.html",{"teams":teams})
+
+
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
+
+
+
+
+def tournament_player_finishes(request, tournament_id):
+    """
+    View to display a table of players in a tournament and input their semis & finals finishes.
+    """
+
+    # 1️⃣ Get tournament or 404
+    tournament = get_object_or_404(Tournament, id=tournament_id)
+
+    # 2️⃣ Get all participating players
+    participants = tournament.players.all()
+
+    # 3️⃣ Get existing PlayerTournament stats
+    existing_stats = PlayerTournament.objects.filter(tournament=tournament)
+
+    # 4️⃣ Build stats_map: {player_id: {'semis': x, 'finals': y, 'total': z}}
+    stats_map = {pt.player_id: {
+                    'semis': pt.semis_finishes,
+                    'finals': pt.finals_finishes,
+                    'total': pt.total_finishes
+                } for pt in existing_stats}
+
+    # 5️⃣ Convert to list of dicts for template simplicity
+    stats_list = []
+    for player in participants:
+        pt = stats_map.get(player.id)
+        stats_list.append({
+            "player": player,
+            "semis": pt['semis'] if pt else 0,
+            "finals": pt['finals'] if pt else 0,
+            "total": pt['total'] if pt else 0,
+        })
+
+    # 6️⃣ Handle POST: save/update finishes
+    if request.method == "POST":
+        for item in stats_list:
+            player = item["player"]
+
+            semis_val = request.POST.get(f"semis_{player.id}", "").strip()
+            finals_val = request.POST.get(f"finals_{player.id}", "").strip()
+
+            # convert safely to int
+            try:
+                semis = int(semis_val) if semis_val else 0
+            except ValueError:
+                semis = 0
+            try:
+                finals = int(finals_val) if finals_val else 0
+            except ValueError:
+                finals = 0
+
+            # Update or create PlayerTournament
+            PlayerTournament.objects.update_or_create(
+                tournament=tournament,
+                player=player,
+                defaults={
+                    "semis_finishes": semis,
+                    "finals_finishes": finals,
+                }
+            )
+
+        messages.success(request, "Player finishes saved successfully.")
+        return redirect('tournament_player_finishes', tournament_id=tournament.id)
+
+    # 7️⃣ GET → render template with prefilled stats
+    return render(request, "tournament_player_finishes.html", {
+        "tournament": tournament,
+        "stats_list": stats_list,
+    })
+
+
+
+def all_tournaments(request):
+    tournaments = Tournament.objects.all().order_by('-year')
+    return render(request, 'all_tournaments.html', {'tournaments': tournaments})

@@ -12,155 +12,137 @@
     
     <style>
       
-      * {
-          padding: 0px;
-          margin: 0px;
-          box-sizing: border-box;
-      
-      }
-      
-      body {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 100vh;
-          width: 100%;
-          background-color: #201b1b;
-       /*   background-image: url('bg_img1.jpg');   */
-          background-size: cover;
-      }
-      
-      .container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 100vh;
-          padding: 0 20px;
-      }
-      
-      form {
-          background-color: #f0f0f0 ;
-          padding: 0px;
-          text-align: center;
-          margin: 0px;
-          border-radius: 20px;
-          box-shadow: 20px 20px 50px #bebebe hidden,
-              -20px -20px 50px #fff;
-              transition: transform 0.3s ease;
-              border: 3px solid transparent;
-      }
-      
-      form:hover {
-          background-color: #f0f0f0;
-          padding: 5px;
-       /*   box-shadow: 20px 20px 50px #bebebe,
-              -20px -20px 50px #fff; */
-              
-      }
-      
-       form:hover {
-          background-color: #201b1b;
-          padding: 30px;
-        /*  box-shadow: 20px 20px 50px #bebebe,
-              -20px -20px 50px #fff;
-              color: white;  
-              transform: scale(1.1);*/
-              border-color: white; /* Remove !important */
-          border-width: 3px;
-          color: #bebebe;
-      }   
-      form h1{
-         /* color: blue; */
-          font-weight: bold;
-          font-size: 24px;
-      }
-      .input-container {
-          margin: 10px;
-      }
-      
-      input[type="text"] ,input[type="password"],input[type="number"],input[type="email"]{
-          text-align: center;
-          width: 100%;
-          padding: 1px;
-          border: none;
-          cursor: pointer;
-          background-color: #f0f0f0;
-          border-radius: 10px;
-          box-shadow: inset 5px 5px 10px #bebebe,
-              inset -5px -5px 10px #fff;
-      }
-      
-      
-      button {
-          width: 100%;
-          padding: 10px;
-          border: none;
-          background-color: #f0f0f0;
-          border-radius: 10px;
-          cursor: pointer;
-          box-shadow: 5px 5px 10px #bebebe,
-              -5px -5px 10px #ffffff;
-              font-weight: bold;
-      }
-      
-      button:hover {
-          box-shadow: none;
-          background-color: rgb(43, 32, 32);
-          color: white;
-          font-weight: bold;
-      }
-      
-      p{
-          margin: 20px;
-          font-size: 12px;
-      }
-      .card{
-          border-radius: 20px;
-          padding: 0px !important;
-          margin: 0 !important;
-          background-color: transparent;
-          border-color: black;
-          border-width: 3px;
-          background-color: #fff;
-          height: 85vh;
-          width: 100% !important;
-          display: block;
-          padding-top: 15px;
-          
-      }
-      .card:hover{
-          background-color: #201b1b;
-          color: white;
-          border-color: white;
-      }
-      
-      .logo_img2 {
-          height: 150px;
-          width: 300px;
-          background-size: cover;
-          padding: 10px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          
-      }
-      
-      .cont{
-          transition: transform 0.3s ease;
-          border: 3px solid transparent;
-          text-align: center;
-          margin: 0px;
-          border-radius: 20px;
-      
-      }
-      .cont:hover{
-        /*  transform: scale(1);*/
-          border-color: white; 
-          border-width: 3px;
-          background-color: #201b1b;
-          overflow: hidden;
-      }
-          </style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            background-color: black;
+         /*   background-image: url('bg_img1.jpg');   */
+            background-size: cover;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 0 20px;
+        }
+        
+        form {
+            background-color: #0d0d0d;
+            padding: 0px;
+            text-align: center;
+            margin: 0px;
+            border-radius: 15px;
+            box-shadow: 20px 20px 50px #bebebe hidden,
+                -20px -20px 50px #fff;
+
+                border: 5px solid transparent;
+                width: 100%;
+                color:#fff;
+                
+        }
+        
+        
+         
+        form h1{
+           /* color: blue; */
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .input-container {
+            margin: 10px;
+        }
+        
+        input[type="text"] ,input[type="password"],input[type="number"],input[type="email"]{
+            text-align: center;
+            width: 100%;
+            padding: 1px;
+            border: none;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            box-shadow: inset 5px 5px 10px #bebebe,
+                inset -5px -5px 10px #fff;
+        }
+        
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none !important;
+            background-color: #2b2b2b !important;
+            border-radius: 10px;
+            cursor: pointer;
+            
+                font-weight: bold;
+        }
+        
+        button:hover {
+            box-shadow: none;
+            background-color: rgb(43, 32, 32);
+            color: white;
+            font-weight: bold;
+            box-shadow: 5px 5px 10px #bebebe,
+                -5px -5px 10px #ffffff;
+        }
+        
+        p{
+            margin: 20px;
+            font-size: 12px;
+        }
+        .card{
+            border-radius: 20px;
+            padding: 0px !important;
+            margin: 0 !important;
+            background-color: transparent;
+            border-color: black;
+            border-width: 3px;
+            background-color: #fff;
+            height: 85vh;
+            width: 150% !important;
+            display: block;
+            padding-top: 15px;
+            
+        }
+        
+        
+        .logo_img2 {
+            height: 150px;
+            width: 300px;
+            background-size: cover;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        
+        .cont{
+          /*  transition: transform 0.3s ease;*/
+            border: 3px solid transparent;
+            text-align: center;
+            margin: 0px;
+            border-radius: 20px;
+            
+        
+        }
+
+        .card a{
+            color:#c8c2c2;
+        }
+        
+      </style>
 </head>
 
 <body>
@@ -180,7 +162,7 @@
         {{ form.as_p }}
         <button class="btn btn-primary" type="submit">Submit Player</button>
         <a href="{% url 'all_players' %}">Click here to display all players</a><br>
-    <a href="{% url 'homi' %}">Home - Click here to go home</a>
+    <a href="{% url 'home' %}">Home - Click here to go home</a>
                 </form>
                 
             </div>

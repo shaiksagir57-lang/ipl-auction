@@ -1,0 +1,105 @@
+<style>
+
+.trophy-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* <<< THIS IS MAIN FIX */
+  border: 1px solid rgba(255,215,0,0.45);
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1b1b1b, #2b2b2b);
+  box-shadow: 0 0 25px rgba(255,215,0,0.18);
+  transition: 0.25s ease;
+  margin-left: auto;    /* force center block inside page container if wide */
+  margin-right: auto;
+}
+
+.trophy-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(255,215,0,0.38);
+}
+
+.trophy-left {
+  width: 40%;
+  text-align: center;
+}
+
+.trophy-left img {
+  max-width: 200px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,215,0,0.7);
+  padding: 6px;
+  background: rgba(255,215,0,0.06);
+}
+
+.trophy-right {
+  width: 60%;
+  padding-left: 35px;
+}
+
+h2, h3, h4 {
+  color: #f4e5a5;
+  font-weight: 600;
+}
+p, li {
+  color: #e8e8e8;
+  font-size: 16px;
+}
+ul { padding-left: 18px; }
+
+.trophy-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;                 /* controls gap between 2 columns */
+  border: 1px solid rgba(255,215,0,0.45);
+  padding: 22px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1b1b1b, #2b2b2b);
+  box-shadow: 0 0 25px rgba(255,215,0,0.18);
+  transition: 0.25s ease;
+  margin-left: auto;
+  margin-right: auto;
+  width: 850px;              /* FIXED CARD WIDTH */
+  max-width: 90%;
+}
+
+.trophy-left,
+.trophy-right {
+  width: 50%;                 /* both equal fixed half */
+  text-align: center;
+}
+
+body{
+    background-color: gold;
+}
+</style>
+
+<body>
+<h2 style="text-align: center;">All Trophies</h2>
+<br>
+
+{% for trophy in trophies %}
+<div class="trophy-block">
+
+    <div class="trophy-left">
+        {% if trophy.picture %}
+            <img src="{{ trophy.picture.url }}">
+        {% endif %}
+        <h3>{{ trophy.title }} ({{ trophy.year }})</h3>
+        <p><b>Team:</b> {{ trophy.team.name }}</p>
+    </div>
+
+    <div class="trophy-right">
+        <h4>Players who played:</h4>
+        <ul>
+            {% for p in trophy.players.all %}
+                <li>{{ p.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endfor %}
+</body>

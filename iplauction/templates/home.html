@@ -21,9 +21,17 @@
             height: 100vh;
             width: 100%;
             background-color: #101820;
+         /*   background-color: #2b2b2b;
+            background-color: black; */
+            background-color:#1E1F20; 
+            color: #ffffff !important;
+           
+            
         }
 .navbar {
     background-color: #333; 
+    background-color: #0d0d0d;
+   
     padding: 10px; 
     display: flex; 
     justify-content: space-between; 
@@ -40,7 +48,8 @@
     font-size: 20px;
     padding-left: 10px;
     text-align: center;
-    font-weight: bold; /* Size of the logo text */
+    font-weight: bold !important; /* Size of the logo text */
+    cursor: pointer;
 }
 
 .nav-links {
@@ -48,6 +57,7 @@
     margin: 0; /* Remove default margin */
     padding: 0; /* Remove default padding */
     display: flex; /* Use flexbox for layout */
+    align-items: center;
 }
 
 .nav-links li {
@@ -60,7 +70,9 @@
 
 .nav-links li a {
     color: #fff; /* Color of the navigation links */
-    text-decoration: none; /* Remove underline from the navigation links */
+    text-decoration: none;
+    font-weight: bold !important; /* Size of the logo text */
+    cursor: pointer; /* Remove underline from the navigation links */
 }
 .nav-links li a:hover {
     color: red; /* Color of the navigation links */
@@ -138,10 +150,12 @@ grid-template-rows: repeat(2, 1fr);
 grid-column-gap: 30px;
 grid-row-gap: 37px;
 } */
-.parent {
-    margin: 10px;
+/*.parent {
+    margin: 70px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+
     grid-gap: 20px;
 }
 
@@ -150,12 +164,20 @@ grid-row-gap: 37px;
     background-color: #FEE715;
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 10px;
+    border: 2px solid #FEE715; 
 }
 
-.card .image {
-    flex: 1;
+
+.card img {
+    width: 150px;              
+    height: 150px;             
+    object-fit: cover;         
+    border-radius: 50%;        
     margin: 30px;
+    border: 2px solid #FEE715;
+    display: block;
 }
+
 
 .card .description {
     flex: 1;
@@ -165,7 +187,94 @@ grid-row-gap: 37px;
 .card img {
     max-width: 100%;
     height: auto;
+}*/
+.up-p{
+    display: flex;
+    
+    
 }
+.parent {
+    margin: 20px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr); /* 4 items per row */
+    grid-gap: 20px;
+    overflow: hidden;
+    background-color: none !important;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.card {
+    display: flex;
+    flex-direction: row; /* horizontal layout inside card  #FEE715*/
+   /* background-color: rgba(0, 0, 0, 0.5);
+    background-color: #0d0d0d ; 
+    background-color: black;*/
+    color: black;
+    border-radius: 10px;
+    
+    overflow: hidden;
+    border-radius: 30px;
+ background: #212121;
+/* box-shadow: 15px 15px 30px rgb(25, 25, 25),
+ -15px -15px 30px rgb(60, 60, 60);*/
+ box-shadow: 10px 15px 30px rgb(25, 25, 25),
+             -15px -15px 30px #1E1F20;
+     
+  
+}
+
+.card img {
+    width: 120px !important;
+    height: 140px !important;
+    
+    
+
+    object-fit: cover;
+ /*   border-radius: 50%;*/
+    margin: 10px;
+ /*   border: 2px solid  #fff;*/
+    display: block;
+    
+    margin-top: 30px;
+}
+/*.tiny-img .image img {
+    width: 40px !important;
+    height: 40px !important;
+    align-items: center;
+    text-align: center;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 10px;
+    border: 2px solid blue !important;
+    display: block;
+}*/
+.tiny-img {
+    display: flex;
+    align-items: center;       /* Vertically center */
+    gap: 0px;
+    padding-left: 40px;   
+                /* Optional spacing between image and text */
+}
+
+.tiny-img .image img {
+    width: 60px !important;
+    height: 40px !important;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 0;        
+    justify-content: center;         /* Remove extra margin */
+    
+    display: block;
+}
+
+
+.card .description {
+    flex: 1;
+    margin: 15px;
+    overflow: hidden;
+}
+
 .card .description p{
     color: white;
     margin-bottom: 0px;
@@ -176,9 +285,45 @@ grid-row-gap: 37px;
 .card .description h3{
     font-weight: bold;
     color: white;
+    padding-top: 5px;
+    font-size: 20PX;
 }
 .card .description p span{
     color: yellow;
+    font-weight:700;
+    font-size: 15px;
+}
+.card .description h4{
+    font-weight: bold;
+    color: white;
+    padding-top: 5px;
+    font-size: 20PX;
+    text-align: center;
+    align-items: center;
+}
+
+.card .description2 {
+    flex: 1;
+    margin: 15px;
+    overflow: hidden;
+}
+
+.card .description2 p{
+    color: white;
+    margin-bottom: 0px;
+    padding-bottom: 0px;
+    font-size: 14px;
+    font-weight:500;
+}
+.card .description2 h4{
+    font-weight: bold;
+    color: rgb(245, 238, 238);
+    font-size: 20PX;
+    text-align: center;
+}
+
+.card .description2 p span{
+    color: white;
     font-weight:700;
     font-size: 15px;
 }
@@ -187,7 +332,7 @@ grid-row-gap: 37px;
     <style>
      
 footer {
-    background-color: #242f3a;
+    background-color: #333;
     color: black;
     padding: 20px;
     text-align: left;
@@ -319,8 +464,198 @@ footer {
  
     </style>
 
-
+<!--
+<style>
+    .main {
+        display: flex;              /* make it a flex container */
+        justify-content: center;    /* horizontally center */
+        align-items: center;        /* vertically center */
+        height: 100vh;              /* take full viewport height */
+        background-color:#1E1F20;
+    }
     
+    body {
+        margin: 0;                  /* remove default browser margins */
+        padding: 0;
+    }
+    
+            /* From Uiverse.io by iconicchandu */ 
+    .card {
+      --white: hsl(0, 0%, 100%);
+      --black: hsl(240, 15%, 9%);
+      --paragraph: hsl(0, 0%, 83%);
+      --line: hsl(240, 9%, 17%);
+      --primary: hsl(189, 92%, 58%);
+    
+      
+      gap: 1rem;
+    
+      align-items: center;
+      justify-content: center;
+      background-color: hsla(240, 15%, 9%, 1);
+      background-image: radial-gradient(
+          at 88% 40%,
+          hsla(240, 15%, 9%, 1) 0px,
+          transparent 85%
+        ),
+        radial-gradient(at 49% 30%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
+        radial-gradient(at 14% 26%, hsla(240, 15%, 9%, 1) 0px, transparent 85%),
+        radial-gradient(at 0% 64%, hsl(189, 99%, 26%) 0px, transparent 85%),
+        radial-gradient(at 41% 94%, hsl(189, 97%, 36%) 0px, transparent 85%),
+        radial-gradient(at 100% 99%, hsl(188, 94%, 13%) 0px, transparent 85%);
+    
+      border-radius: 1rem;
+      box-shadow: 0px -16px 24px 0px rgba(255, 255, 255, 0.25) inset;
+      
+      
+    }
+    
+    .card .card__border {
+      overflow: hidden;
+      pointer-events: none;
+    
+      position: absolute;
+      z-index: -10;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      background-image: linear-gradient(
+        0deg,
+        hsl(0, 0%, 100%) -50%,
+        hsl(0, 0%, 40%) 100%
+      );
+    
+      border-radius: 1rem;
+      
+    }
+    
+    .card .card__border::before {
+      content: "";
+      pointer-events: none;
+    
+      position: fixed;
+      z-index: 200;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%), rotate(0deg);
+      transform-origin: left;
+    
+      width: 200%;
+      height: 10rem;
+      background-image: linear-gradient(
+        0deg,
+        hsla(0, 0%, 100%, 0) 0%,
+        hsl(189, 100%, 50%) 40%,
+        hsl(189, 100%, 50%) 60%,
+        hsla(0, 0%, 40%, 0) 100%
+      );
+    
+      animation: rotate 8s linear infinite;
+    }
+    
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    .card .card_title__container .card_title {
+      font-size: 1rem;
+      color: var(--white);
+    }
+    
+    .card .card_title__container .card_paragraph {
+      margin-top: 0.25rem;
+      width: 65%;
+    
+      font-size: 0.5rem;
+      color: var(--paragraph);
+    }
+    
+    .card .line {
+      width: 100%;
+      height: 0.1rem;
+      background-color: var(--line);
+    
+      border: none;
+    }
+    
+    .card .card__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .card .card__list .card__list_item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .card .card__list .card__list_item .check {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    
+      width: 1rem;
+      height: 1rem;
+      background-color: var(--primary);
+    
+      border-radius: 50%;
+      
+    }
+    
+    .card .card__list .card__list_item .check .check_svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    
+      fill: var(--black);
+    }
+    
+    .card .card__list .card__list_item .list_text {
+      font-size: 0.75rem;
+      color: var(--white);
+    }
+    
+    .card .button {
+      cursor: pointer;
+    
+      padding: 0.5rem;
+      width: 100%;
+      background-image: linear-gradient(
+        0deg,
+       hsl(189, 92%, 58%),
+        hsl(189, 99%, 26%) 100% 
+        
+      );
+    
+      font-size: 0.75rem;
+      color: var(--white);
+    
+      border: 0;
+      border-radius: 9999px;
+      box-shadow: inset 0 -2px 25px -4px var(--white);
+    }
+    
+    .cardd {
+     width: 190px;
+     height: 254px;
+     border-radius: 50px;
+     background: #e0e0e0;
+     box-shadow: 20px 20px 60px hsl(189, 92%, 58%),
+     hsl(189, 99%, 26%) 100% ,
+                   -20px -20px 60px #ffffff;
+                   
+    }
+    
+        </style>
+-->
+
+
+
 </head>
 <body>
     {% load static %}
@@ -356,8 +691,9 @@ footer {
                 <a class="nav-link" href="{% url 'add_score' %}"><i class="far fa-calendar-alt"></i>Add score</a>
                 <a class="nav-link" href="{% url 'add_blog' %}"><i class="far fa-calendar-alt"></i>Add Blog</a>
                 <a class="nav-link" href="{% url 'post_list' %}"><i class="far fa-calendar-alt"></i>All Blogs</a>
-                <a href="#">add Tournament</a>
-                <a href="#">Service 3</a>
+                <a class="nav-link" href="{% url 'create_tournament' %}"><i class="far fa-calendar-alt"></i>Create Tournament</a>
+                <a class="nav-link" href="{% url 'all_tournaments' %}"><i class="far fa-calendar-alt"></i>All Tournaments</a>
+               
             </div>
         </li>
         
@@ -381,15 +717,16 @@ footer {
 <!----------------------------------------------------------------------------------------------------------------->
 <!----------------------------------------------------------------------------------------------------------------->
 <main class="p-3 m-0 border-0 bd-example m-0 border-0">
-    <div id="carouselExampleSlidesOnly" style="background-color: #101820;" class="carousel slide" data-bs-ride="carousel">
+    <div id="carouselExampleSlidesOnly"  class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-inner">
             <h5 >Daily Newz</h5>
+            {% load static %}
             {% for post in posts %}
             <div class="carousel-item {% if forloop.first %}active{% endif %}">
                 {%if post.image %}
-                <img src="{{ post.image.url }}" class="d-block mx-auto img-fluid carousel-image" alt="{{ post.title }}">
+                <img src="{{ post.image.url }}" class="d-block mx-auto img-fluid carousel-image" alt="{{ post.title }}" style="width: 300px;height: 180px !important;">
                 {%else%}
-                no Logo
+                <img src="{% static 'images/linux.png' %}" class="d-block mx-auto img-fluid carousel-image"  alt="Default Image" style="width: 200px;height: 180px !important;">
                 {%endif%}
                 <div class="carousel-caption d-none d-md-block">
                     <h4>{{ post.title }}</h4>
@@ -406,12 +743,18 @@ footer {
 <!----------------------------------------------------------------------------------------------------------------->
 <!----------------------------------------------------------------------------------------------------------------->
 
+{% load static %}
+
+
+<div class="up-p">
 <div class="parent">
-    <div class="card d-flex flex-row">
+    <div class="card"  >
         {%for player in top_run_scorer%}
-        <div class="image">
+        <div class="image" style="justify-content: center;align-items: center;">
             {% if player.picture %}
-                        <img src="{{ player.picture.url }}" alt="{{ player.name }} Logo" style="width: 150px; height: 150px;">
+                        <img src="{{ player.picture.url }}" alt="{{ player.name }} Logo" style="width: 100px; height: 100px;background-size: contain;
+                        background-repeat: no-repeat;
+                        background-position: center;">
                             
                         {% else %}
                             No Logo
@@ -429,17 +772,17 @@ footer {
         {%endfor%}
     </div>
 
-    <div class="card d-flex flex-row">
+    <div class="card ">
         {% for bid in top_sold_player %}
         <div class="image">
             {% if bid.player.picture %}
-                <img src="{{ bid.player.picture.url }}" alt="{{ bid.player.name }} Logo" style="max-width: 150px; max-height: 150px;">
+                <img src="{{ bid.player.picture.url}}" alt="{{ bid.player.name }} Logo" style="max-width: 150px; max-height: 150px;">
             {% else %}
                 No Logo
             {% endif %}
         </div>
         <div class="description" style="overflow: hidden;">
-            <p class="ptitle" style="color: red; font-size: 10px; font-weight: 900;">TOP BUYOUT</p>
+            <p class="ptitle" style="color: green; font-size: 10px; font-weight: 900;">TOP BUYOUT</p>
             <h3>{{ bid.player.name }}</h3>
             <p>Buyout: <span>{{ bid.amount }}</span></p>
             <p>Team: <span>{{ bid.bidder.name }}</span></p>
@@ -498,6 +841,42 @@ footer {
     
     <!-- Other card elements -->
     
+</div>
+<div class="parent">
+    
+        {% for team in teams %}
+            {% if team.name %}
+            <div class="card tiny-img" >
+                <div class="image">
+                    {% if team.picture %}
+                                <img src="{{ team.picture.url }}" alt="{{ team.name }} Logo" style="max-width: 150px; max-height: 150px;">
+                                    
+                                {% else %}
+                                    No Logo
+                                {% endif %}
+                </div>
+                <div class="description2">
+                    <h4 >"{{ team.name }}"</h4>
+                    
+                </div>
+                
+           </div>
+            {% else %}
+            No Logo
+            {% endif %}
+        {% endfor %}
+    
+    
+    
+    <div class="card description2">
+        <h1>add 2</h1>
+    </div>
+    <div class="card" >
+        <h1 >add 3</h1>
+    </div>
+    
+    
+</div>
 </div>
 <!----------------------------------------------------------------------------------------------------------------->
 <!-------------------------------------------------------------------------------------------------------

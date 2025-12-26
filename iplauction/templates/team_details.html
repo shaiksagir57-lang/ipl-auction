@@ -11,9 +11,10 @@
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         margin: 20px;
         background-color: #f4f4f4;
-        background-color: #0F1215;
+      /*  background-color: #0F1215;*/
         background-size: cover;
     background-position: center;
+
         
     
     }
@@ -180,6 +181,66 @@ td:last-child {
     }
    
 </style>
+<style>
+    .trophy-cabinet {
+  background: linear-gradient(135deg, #1b1b1b, #2a2a2a);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 25px;
+  box-shadow: 0 0 25px rgba(255,215,0,0.25);
+  border: 1px solid rgba(255,215,0,0.35);
+}
+
+.trophy-cabinet .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.trophy-cabinet p {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fbe9a6;
+}
+
+.trophy-cabinet img {
+  border-radius: 12px;
+  margin-top: 6px;
+  display: block;
+  border: 1px solid rgba(255,215,0,0.5);
+  padding: 6px;
+  background: rgba(255,255,255,0.06);
+}
+
+.trophy-cabinet > .row > div, .trophy-cabinet p {
+  /* each trophy item container visual block */
+}
+
+.trophy-cabinet .trophy-item {
+  background: rgba(255,215,0,0.10);
+  border-radius: 15px;
+  padding: 14px;
+  min-width: 160px;
+  max-width: 200px;
+  text-align: center;
+}
+
+.trophy-item {
+  background: rgba(255,215,0,0.10);
+  border-radius: 15px;
+  padding: 14px;
+  min-width: 160px;
+  max-width: 200px;
+  text-align: center;   /* this already centers text */
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* THIS centers img horizontally */
+  justify-content: center;
+}
+
+
+</style>
 <body >
     <div class="pdetails">
         
@@ -201,8 +262,11 @@ td:last-child {
             <tr>
                 <th>S.No</th>
                 <th>Player Name</th>
-                
-                <th>Player Type</th>
+                <th>Role</th>
+                <th>Matches</th>
+                <th>Finishes</th>
+                <th>Intl Matches</th>
+                <th>Intl Finishes</th>
                 <th>Base Price</th>
                 <th>Bought at</th>
                 <th>ID</th>
@@ -214,8 +278,11 @@ td:last-child {
                 <tr style="background-color: white;">
                     <td>{{ forloop.counter }}</td>
                     <td  >{{ player.player.name }}</td>
-                    
                     <td>{{ player.player.playertype }}</td>
+                    <td>{{ player.player.bgmi_team_name }}</td>
+                    <td>{{ player.player.finishes }}</td>
+                    <td>{{ player.player.international_matches }}</td>
+                    <td>{{ player.player.international_finishes }}</td>
                     <td>{{ player.player.base_price }}</td>
                     <td>{{ player.amount }}</td>
                     <td style="text-align: center;">{{player.player.id}}</td>
@@ -229,39 +296,27 @@ td:last-child {
     <hr>
     
     
-    <hr>
-    <div class="tablee">
-        <table>
-            <tr>
-                <th>Batsmen ({{batsmen_count }})</th>
-                <th>Bowler ({{ bowler_count }})</th>
-                <th>Allrounder ({{allrounder_count }})</th>
-            </tr>
-            <tr>
-                <td>
-                    {% for player in players %}
-                        {% if player.player.playertype == 'Batsmen' %}
-                            <p>{{ player.player.name }}</p>
-                        {% endif %}
-                    {% endfor %}
-                </td>
-                <td>
-                    {% for player in players %}
-                        {% if player.player.playertype == 'Bowler' %}
-                            <p>{{ player.player.name }}</p>
-                        {% endif %}
-                    {% endfor %}
-                </td>
-                <td>
-                    {% for player in players %}
-                        {% if player.player.playertype == 'Allrounder' %}
-                            <p>{{ player.player.name }}</p>
-                        {% endif %}
-                    {% endfor %}
-                </td>
-            </tr>
-        </table>
+
+    <div class="trophy-cabinet">
+  <div class="row">
+    {% for trophy in team.trophies.all %}
+    <div class="trophy-item">
+      <p>{{ trophy.title }} - {{ trophy.year }}</p>
+
+      {% if trophy.picture %}
+      <img src="{{ trophy.picture.url }}" alt="{{ trophy.title }} Logo" style="max-width: 100px; max-height: 100px;">
+      {% else %}
+      <p>No Logo</p>
+      {% endif %}
+      {{winner}}
     </div>
+    {% empty %}
+    <p>No trophies</p>
+    {% endfor %}
+  </div>
+</div>
+
+    
 <!--
     <hr>
     

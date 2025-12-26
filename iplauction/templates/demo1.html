@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML with Basic JavaScript</title>
+</head>
+<style>
+    .bodyy{
+  background-color: blue;
+  height: 100vh;
+  width: 100vh;
+  background-size: cover;
+}
+.player-card {
+  position: relative;
+  display: flex; /* to allow absolute positioning of the image inside */
+  width: 500px;
+  height: 254px;
+}
+
+.profile-card {
+  display: flex;
+  width: 500px;
+  height: 270px;
+  background: lightgrey;
+  position: fixed; /* fixed position as you requested */
+  top: 100px; /* adjust to your desired vertical position */
+  left: 50%; /* center horizontally */
+  transform: translateX(-50%);
+  z-index: 1; /* behind the image */
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  left: 55%;
+  border: 5px solid white;
+  border-radius: 5px;
+}
+
+.player-img {
+  position: absolute;
+  top: -70px; /* overflow above the card */
+  left: 10%;
+  transform: translateX(-50%);
+  height: 400px;
+  width: 300px;
+  max-width: 600px;
+
+  z-index: 2; /* on top of the card */
+}
+
+.detail-section {
+  background-color: red;
+}
+
+.portion-a{
+  flex: 1.; 
+  background-color: white;
+}
+
+.portion-b{
+  flex: 1; 
+  background-color: red;
+  align-items: center;      /* horizontally center text */
+  justify-content: flex-start; /* start from top */
+  padding: 16px;
+  padding-left:20px ;
+}
+
+
+
+.box2{
+  background-color: pink;
+  display: flex;
+  justify-content: center;
+}
+.box3{
+  background-color: green;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.box2 p1{
+  font-size: 6px;
+  
+  padding: 8px;
+}
+
+.box2 p2{
+  font-size: 8px;
+  text-align: left;
+}
+
+.box2 .sub-box1,
+.box2 .sub-box2,
+.box2 .sub-box3 {
+  flex: 1;                /* makes all sub-boxes equal width */
+  display: flex;
+  flex-direction: column;
+  align-items: left;    /* center text horizontally */
+  color: white;
+  min-height: 0px;
+  text-align: left;       /* optional: same height */
+}
+
+.box3 .sub-box1,
+.box3 .sub-box2,
+.box3 .sub-box3 {
+  flex: 1;                /* makes all sub-boxes equal width */
+  display: flex;
+  flex-direction: column;
+  align-items: left;    /* center text horizontally */
+  color: white;
+  min-height: 0px;
+  text-align: left;       /* optional: same height */
+}
+h1{
+  color: white;
+}
+.box3 h1{
+  font-size: 12px;
+  color: white;
+}
+.box3 p1{
+  font-size: 10px;
+}
+
+p3{
+  font-size: 8px;
+  
+  color: yellow;
+  
+}
+
+
+
+
+.sub-box1{
+  background-color: ;
+}
+.sub-box2{
+  background-color: ;
+  
+}
+.sub-box3{
+  background-color: ;
+}
+
+/*******************************/
+/*
+percentage=body
+*/
+percentage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 20px;
+	background-color: #292929;
+}
+
+.p-block {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+}
+
+.p-box {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	width: calc(100% - 50px);
+	height: calc(100% - 50px);
+	border-radius: 50%;
+	background-color: #292929;
+	box-shadow: 0 0 5px 3px #222121;
+  
+}
+
+.p-box::before {
+	position: absolute;
+	content: '';
+	width: calc(100% + 20px);
+	height: calc(100% + 20px);
+	border-radius: 50%;
+	border: 1px solid #353535;
+}
+
+.p-box .number span {
+	color: #e9e9e9;
+}
+
+.p-box .number .num {
+	font-size: 10px;
+	font-weight: bold;
+}
+
+.p-box .number .sub {
+	font-size: 10px;
+  
+}
+
+.p-box .title {
+	font-size: 10px;
+	color: #9b9b9b;
+  
+}
+
+.dots {
+	display: block;
+	position: absolute;
+	z-index: 1;
+	width: 100%;
+	height: 110%;
+	border-radius: 50%;
+	transition: 2s transform, 2s opacity ease;
+  padding: 10px !important;
+  margin: 10px;
+
+}
+
+.dots::after {
+	position: absolute;
+	content: '';
+	width: 10px;
+	height: 10px;
+	top: 5px;
+	left: 50%;
+	border-radius: 50%;
+	background-color: #b7b5b5;
+	box-shadow: 0 0 5px 2px #585858;
+	transform: translateX(-50%);
+  background-color: yellow;
+}
+
+.svg {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	fill: none;
+	transform: rotate(-90deg);
+  
+}
+
+.circle {
+	stroke: url(#gradientStyle);
+	stroke-width: 4px;
+	stroke-dasharray: 503;
+	stroke-dashoffset: 503;
+	animation-duration: 2s;
+	animation-timing-function: linear;
+	animation-fill-mode: forwards;
+	transition: 2s stroke-dashoffset;
+  
+}
+/*****/
+.p-block1 {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100px;
+	height: 100px;
+	background-color:red;
+}
+
+</style>
+<body>
+    <div class="player-card col-12 position-relative">
+        <!-- Card -->
+        <div class="profile-card d-flex flex-column col-12">
+          <!-- Portion A -->
+          <div class="portion-a col-6 p-3" style="text-align:bottom;">
+            <h1 >sjsjsjjjsj</h1>
+          </div>
+          <!-- Portion B -->
+          <div class="portion-b col-6 p-3">
+            <div class="box1 d-flex flex-row">
+              <p>Id : 45</p>
+              <h1>PAt Cummins</h1>
+            </div>div>
+            <div class="box2 d-flex flex-column col-12" >
+              <div class="sub-box1 col-4 ">
+                <p1>Team</p>
+                <p2>Newzealand</p>
+              </div>
+              <div class="sub-box2 col-4 ">
+                <p1>Player-Type</p>
+                <p2>Right-Hand Batsmen</p>
+              </div>
+              <div class="sub-box3 col-4 ">
+                <p1>Base Price </p>
+                <p2>500 cr </p>
+              </div>
+            </div>
+            <div class="box3 d-flex flex-column col-12">
+              <div class="p-block1 sub-box1 col-4 " >
+                <h1>heading</h1>
+                <p1>paragraph</p1>
+                </div>
+                <div class="p-block sub-box2 col-4">
+              <div class="p-box">
+                  <p class="number">
+                      <span class="num">100</span>
+                      <span class="sub">%</span>
+                  </p>
+                  <p class="title">CSS</p>
+              </div>
+              <span class="dots"></span>
+              <svg class="svg">
+                  <circle class="circle" cx="90" cy="90" r="80" />
+                
+              </svg>
+            
+          
+                </div>
+              
+                <div class="p-block sub-box3 col-4">
+              <div class="p-box">
+                  <p class="number">
+                      <span class="num">35</span>
+                      <span class="sub">%</span>
+                  </p>
+                  <p class="title">JS</p>
+              </div>
+              <span class="dots"></span>
+              <svg class="svg">
+                  <circle class="circle" cx="90" cy="90" r="80" />
+              </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <!-- Player Image -->
+        <img
+          src="https://raw.githubusercontent.com/hdpngworld/HPW/main/uploads/6515cbea1dab2-aa.png"
+          class="player-img"
+        />
+      </div>
+      
+        </div>
+ 
+ 
+        <script>
+            const block = document.querySelectorAll('.p-block');
+          window.addEventListener('load', function(){
+            block.forEach(item => {
+              let numElement = item.querySelector('.num');
+              let num = parseInt(numElement.innerText);
+              let count = 0;
+              let time = 2000 / num;
+              let circle = item.querySelector('.circle');
+              setInterval(() => {
+                if(count == num){
+                  clearInterval();
+                } else {
+                  count += 1;
+                  numElement.innerText = count;
+                }
+              }, time)
+              circle.style.strokeDashoffset 
+                = 503 - ( 503 * ( num / 100 ));
+              let dots = item.querySelector('.dots');
+              dots.style.transform = 
+                `rotate(${360 * (num / 100)}deg)`;
+              if(num == 100){
+                dots.style.opacity = 0;
+              }
+            })
+          });
+            </script>
+
+</body>
+</html>

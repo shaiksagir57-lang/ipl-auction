@@ -1,0 +1,59 @@
+
+{% block content %}
+
+<h2>Create Tournament</h2>
+<br>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Title:</label>
+    <input type="text" name="title" class="form-control" required><br>
+
+    <label>Year:</label>
+    <input type="number" name="year" class="form-control" required><br>
+
+    <label>Category:</label>
+    <select name="category" class="form-control">
+        <option value="official">Official</option>
+        <option value="unofficial">Unofficial</option>
+    </select><br>
+
+    <label>Semis Finishes:</label>
+    <input type="number" name="semis_finishes" class="form-control" value="0"><br>
+
+    <label>Finals Finishes:</label>
+    <input type="number" name="finals_finishes" class="form-control" value="0"><br>
+
+    <label>Winner:</label>
+    <select name="winner" class="form-control">
+        <option value="">---------</option>
+        {% for t in teams %}
+            <option value="{{t.id}}">{{t.name}}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>1st Runner:</label>
+    <select name="first_runner" class="form-control">
+        <option value="">---------</option>
+        {% for t in teams %}
+            <option value="{{t.id}}">{{t.name}}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>2nd Runner:</label>
+    <select name="second_runner" class="form-control">
+        <option value="">---------</option>
+        {% for t in teams %}
+            <option value="{{t.id}}">{{t.name}}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Trophy Picture:</label>
+    <input type="file" name="picture" class="form-control"><br>
+
+    <button type="submit" class="btn btn-primary">Save Tournament</button>
+
+</form>
+
+{% endblock %}
