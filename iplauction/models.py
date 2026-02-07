@@ -3,7 +3,7 @@ from django.db import models
 from django.db.models import Sum
 from datetime import date
 import uuid
-from django.db.models import Sum, F, IntegerField, ExpressionWrapper
+from django.db.models import Sum
 
 
 
@@ -36,9 +36,9 @@ class Player(models.Model):
     
     
     playertype = models.CharField(max_length=20, choices=[
-        ('IGL', 'IGL'),
-        ('Assaulter', 'Assaulter'),
-        ('Support', 'Support'),
+        ('Batsmen', 'Batsmen'),
+        ('Bowler', 'Bowler'),
+        ('Allrounder', 'Allrounder'),
     ])
     base_price = models.DecimalField(max_digits=10, decimal_places=2)
     picture = models.ImageField(upload_to='player_pics/', null=True, blank=True)
@@ -54,29 +54,6 @@ class Player(models.Model):
     matches_played = models.IntegerField(default=0)
     
     international_team_name = models.CharField(max_length=100, blank=True)
-    bgmi_team_name = models.CharField(max_length=100, blank=True)
-    finishes = models.IntegerField(default=0)
-    international_finishes = models.IntegerField(default=0)
-    international_matches = models.IntegerField(default=0)
-    
-
-    @property
-    def total_tournament_finishes(self):
-        """
-        Sum of all semis+finals finishes across all tournaments this player played
-        """
-        
-        agg = self.tournament_stats.aggregate(
-            total=Sum(F('semis_finishes') + F('finals_finishes'), output_field=IntegerField())
-        )
-        return agg['total'] or 0
-
-    @property
-    def total_finishes(self):
-        """
-        Total finishes = tournament finishes + international finishes
-        """
-        return self.total_tournament_finishes + self.international_finishes 
     
     
     def __str__(self):
@@ -94,14 +71,11 @@ class Player(models.Model):
         else:
             return 0
         
-    def official_finishes(self):
-        return self.finishes + self.international_finishes + self.total_tournament_finishes
     
     def save(self, *args, **kwargs):
         # Convert the name to uppercase before saving
         self.name = self.name.upper()
         super(Player, self).save(*args, **kwargs)
-
 
 
 class Trophy(models.Model):

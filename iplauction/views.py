@@ -378,7 +378,7 @@ def register(request):
         last_name=request.POST.get('last_name')
         username=request.POST.get('username')
         password=request.POST.get('password')
-        image = request.FILES.get('image')
+        #image = request.FILES.get('image')
 
         user=User.objects.filter(username=username)
         if user.exists():
@@ -389,7 +389,7 @@ def register(request):
             first_name=first_name,
             last_name=last_name,
             username=username,
-            image=image,
+            #image=image,
         )
 
         user.set_password(password)
@@ -682,13 +682,13 @@ from .models import Player
 
 def increase_runs(request, player_id):
     player = Player.objects.get(id=player_id)
-    player.finishes += 1
+    player.runs_scored += 1
     player.save()
     return JsonResponse({'success': True})
 
 def decrease_runs(request, player_id):
     player = Player.objects.get(id=player_id)
-    player.finishes -= 1
+    player.runs_scored -= 1
     player.save()
     return JsonResponse({'success': True})
 
@@ -778,109 +778,3 @@ def dislike_post(request, pk):
     post.save()
     return redirect('post_list')
 
-
-def trophies_all(request):
-    trophies = Trophy.objects.all()
-    return render(request, "trophies.html", {"trophies": trophies})
-
-def create_tournament(request):
-    teams = Team.objects.all()
-
-    if request.method == "POST":
-        Tournament.objects.create(
-            title=request.POST['title'],
-            year=request.POST['year'],
-            category=request.POST['category'],
-            semis_finishes=request.POST['semis_finishes'],
-            finals_finishes=request.POST['finals_finishes'],
-            winner_id=request.POST.get('winner'),
-            first_runner_id=request.POST.get('first_runner'),
-            second_runner_id=request.POST.get('second_runner'),
-            picture=request.FILES.get('picture'),
-        )
-        #return redirect('tournaments_list')
-        return redirect('all_tournaments')
-
-    return render(request,"tournament_create.html",{"teams":teams})
-
-
-from django.shortcuts import render, get_object_or_404, redirect
-from django.contrib import messages
-
-
-
-
-def tournament_player_finishes(request, tournament_id):
-    """
-    View to display a table of players in a tournament and input their semis & finals finishes.
-    """
-
-    # 1️⃣ Get tournament or 404
-    tournament = get_object_or_404(Tournament, id=tournament_id)
-
-    # 2️⃣ Get all participating players
-    participants = tournament.players.all()
-
-    # 3️⃣ Get existing PlayerTournament stats
-    existing_stats = PlayerTournament.objects.filter(tournament=tournament)
-
-    # 4️⃣ Build stats_map: {player_id: {'semis': x, 'finals': y, 'total': z}}
-    stats_map = {pt.player_id: {
-                    'semis': pt.semis_finishes,
-                    'finals': pt.finals_finishes,
-                    'total': pt.total_finishes
-                } for pt in existing_stats}
-
-    # 5️⃣ Convert to list of dicts for template simplicity
-    stats_list = []
-    for player in participants:
-        pt = stats_map.get(player.id)
-        stats_list.append({
-            "player": player,
-            "semis": pt['semis'] if pt else 0,
-            "finals": pt['finals'] if pt else 0,
-            "total": pt['total'] if pt else 0,
-        })
-
-    # 6️⃣ Handle POST: save/update finishes
-    if request.method == "POST":
-        for item in stats_list:
-            player = item["player"]
-
-            semis_val = request.POST.get(f"semis_{player.id}", "").strip()
-            finals_val = request.POST.get(f"finals_{player.id}", "").strip()
-
-            # convert safely to int
-            try:
-                semis = int(semis_val) if semis_val else 0
-            except ValueError:
-                semis = 0
-            try:
-                finals = int(finals_val) if finals_val else 0
-            except ValueError:
-                finals = 0
-
-            # Update or create PlayerTournament
-            PlayerTournament.objects.update_or_create(
-                tournament=tournament,
-                player=player,
-                defaults={
-                    "semis_finishes": semis,
-                    "finals_finishes": finals,
-                }
-            )
-
-        messages.success(request, "Player finishes saved successfully.")
-        return redirect('tournament_player_finishes', tournament_id=tournament.id)
-
-    # 7️⃣ GET → render template with prefilled stats
-    return render(request, "tournament_player_finishes.html", {
-        "tournament": tournament,
-        "stats_list": stats_list,
-    })
-
-
-
-def all_tournaments(request):
-    tournaments = Tournament.objects.all().order_by('-year')
-    return render(request, 'all_tournaments.html', {'tournaments': tournaments})

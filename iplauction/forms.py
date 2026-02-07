@@ -11,7 +11,7 @@ class CreateTeamForm(forms.ModelForm):
 class AddPlayerForm(forms.ModelForm):
     class Meta:
         model = Player
-        fields = ['name',  'playertype', 'base_price', 'picture','dob','batting_style','international_team_name',]
+        fields = ['name', 'playertype', 'base_price', 'picture','dob','batting_style','international_team_name',]
 
 class VenueForm(forms.ModelForm):
     class Meta:

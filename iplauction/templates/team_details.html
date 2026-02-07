@@ -10,7 +10,7 @@
     body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         margin: 20px;
-        background-color: #f4f4f4;
+        background-color: #1d0000;
       /*  background-color: #0F1215;*/
         background-size: cover;
     background-position: center;
@@ -110,7 +110,7 @@ tr{
         inset -10px -10px 10px -1px rgba(255, 255, 255, 0.70);
         cursor: pointer;
         margin-left: 10px !important;
-        background-color: blue !important;
+        background-color: rgb(255, 94, 0) !important;
 
         }
 
@@ -264,9 +264,8 @@ td:last-child {
                 <th>Player Name</th>
                 <th>Role</th>
                 <th>Matches</th>
-                <th>Finishes</th>
-                <th>Intl Matches</th>
-                <th>Intl Finishes</th>
+                <th>Runs</th>
+                <th>Average</th>
                 <th>Base Price</th>
                 <th>Bought at</th>
                 <th>ID</th>
@@ -279,10 +278,10 @@ td:last-child {
                     <td>{{ forloop.counter }}</td>
                     <td  >{{ player.player.name }}</td>
                     <td>{{ player.player.playertype }}</td>
-                    <td>{{ player.player.bgmi_team_name }}</td>
-                    <td>{{ player.player.finishes }}</td>
-                    <td>{{ player.player.international_matches }}</td>
-                    <td>{{ player.player.international_finishes }}</td>
+                    <td>{{ player.player.matches_played}}</td>
+                    <td>{{ player.player.runs_scored}}</td>
+                    
+                    <td>{{ player.player.average_runs_per_match}}</td>
                     <td>{{ player.player.base_price }}</td>
                     <td>{{ player.amount }}</td>
                     <td style="text-align: center;">{{player.player.id}}</td>

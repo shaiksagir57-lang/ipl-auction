@@ -33,10 +33,10 @@ from iplauction.views import (
     auction_page,
     bid_player,
     sold_players,
-    team_details,create_tournament,tournament_player_finishes,
+    team_details,
     delete_player,
     delete_team,
-    homi,demo1,aac,trophies_all,all_tournaments,
+    homi,demo1,aac,
     login_page,register,logout_page,abc,select_teams, match_preview,select_players_to_play,like_post,dislike_post,showerror,aaa,aab,
     match_preview,initial_players,player_detail,x_selectteam,x_selectplayerstoplay,x_matchpreview,add_venue,all_venues,delete_venue,all_of_teams,all_of_team_details,post_list,add_blog,update_blog,delete_blog,
     y_a,view_all_users,render_players,download_center,download_all_teams, download_team_details,top_10_buys,top_10_runs,add_score,increase_runs,decrease_runs,save_runs,increase_matches_played,decrease_matches_played,save_matches_played,
@@ -119,11 +119,9 @@ urlpatterns = [
     path('demo1/', demo1, name='demo1'),
     path('aac/', aac, name='aac'),
 
-    path("trophies/", trophies_all, name="trophies_all"),
-    path("createtournament",create_tournament, name="create_tournament"),
     
-    path('tournament/<int:tournament_id>/finishes/', tournament_player_finishes, name='tournament_player_finishes'),
-   path('tournaments/', all_tournaments, name='all_tournaments'),
+    
+   
 
 ]
 

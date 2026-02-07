@@ -170,7 +170,6 @@ button a{
                 <th>ID</th>
                 <th>TYPE</th>
                 <th>TEAM</th>
-                <th>INTL Finishes</th>
                 <th>Delete</th>
                 <th>Detail</th>
             </tr>
@@ -193,8 +192,8 @@ button a{
                     <td style="font-weight: bold;">{{ player.name }}</td>
                     <td>{{player.id}}</td>
                     <td>{{ player.playertype }}</td>
-                    <td>{{ player.bgmi_team_name }}</td>
-                    <td>{{ player.international_finishes }}</td>
+                    
+                    
                     <td>{{player.trophies.all.count}}</td>
                     <td><button><a href="{% url 'delete_player' player.id %}" onclick="return confirm('Are you sure you want to delete {{ player.name }}?')">Delete</a></button></td> 
                     <!-- Add delete functionality as needed -->
